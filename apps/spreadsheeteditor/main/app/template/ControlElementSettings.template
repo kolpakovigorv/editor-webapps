@@ -1,0 +1,228 @@
+<div id="id-control-element-snap" class="settings-panel">
+    <div class="inner-content">
+        <table cols="1">
+            <tr>
+                <td class="padding-small">
+                    <div id="control-element-radio-twocell"></div>
+                </td>
+            </tr>
+            <tr>
+                <td class="padding-small">
+                    <div id="control-element-radio-onecell"></div>
+                </td>
+            </tr>
+            <tr>
+                <td class="padding-small">
+                    <div id="control-element-radio-absolute"></div>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<div id="control-element-panel-spin-or-scroll" class="settings-panel">
+    <div class="inner-content">
+        <table cols="2" width="100%">
+            <tr>
+                <td class="padding-large">
+                    <label class="input-label"><%= scope.cellConnection%></label>
+                    <div id="control-element-steps-cell-selection" class="input-row"></div>
+                </td>
+                <td class="padding-large">
+                    <label class="input-label"><%= scope.currentValue%></label>
+                    <div id="control-element-current-value"></div>
+                </td>
+            </tr>
+            <tr>
+                <td class="padding-large">
+                    <label class="input-label"><%= scope.minValue %></label>
+                    <div id="control-element-min-value"></div>
+                </td>
+                <td class="padding-large">
+                    <label class="input-label"><%= scope.maxValue %></label>
+                    <div id="control-element-max-value"></div>
+                </td>
+            </tr>
+            <tr>
+                <td class="padding-large">
+                    <label class="input-label"><%= scope.step %></label>
+                    <div id="control-element-step"></div>
+                </td>
+                <td class="padding-large">
+                    <label id="control-element-step-by-pages-label" class="input-label"><%= scope.stepByPages %></label>
+                    <div id="control-element-step-by-pages"></div>
+                </td>
+            </tr>
+            <tr>
+                <td class="padding-large">
+                    <div id="control-element-spin-or-scroll-drop-shadowing-checkbox"></div>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+
+<div id="control-element-panel-drop" class="settings-panel">
+    <div class="inner-content">
+        <table cols="1" width="100%">
+            <tr>
+                <td class="padding-large">
+                    <label class="input-label"><%= scope.cellConnection%></label>
+                    <div id="control-element-drop-cell-selection" class="input-row"></div>
+                </td>
+            </tr>
+            <tr>
+                <td class="padding-large">
+                    <label class="input-label"><%= scope.cellRange%></label>
+                    <div id="control-element-drop-cells-range-selection" class="input-row"></div>
+                </td>
+            </tr>
+            <tr id="control-element-drop-number-of-list-lines-block">
+                <td class="padding-large">
+                    <label class="input-label"><%= scope.numberOfListLines%></label>
+                    <div id="control-element-drop-number-of-list-lines"></div>
+                </td>
+            </tr>
+            <tr>
+                <td class="padding-large">
+                    <div id="control-element-drop-shadowing-checkbox"></div>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<div id="control-element-panel-checkbox" class="settings-panel">
+    <div class="inner-content">
+        <table cols="1" width="100%">
+            <tr>
+                <td class="padding-large">
+                    <label class="input-label"><%= scope.cellConnection%></label>
+                    <div id="control-element-checkbox-cell-selection" class="input-row"></div>
+                </td>
+            </tr>
+            <tr>
+                <td class="padding-large"> 
+                    <div class="padding-small">
+                        <label class="input-label"><%= scope.checkBoxValue %></label>
+                    </div>
+                    <div class="padding-small">
+                        <div id="control-element-radio-checkbox-state-unchecked"></div>
+                    </div>
+                    <div class="padding-small">
+                        <div id="control-element-radio-checkbox-state-checked"></div>
+                    </div>
+                    <div class="padding-small">
+                        <div id="control-element-radio-checkbox-state-mixed"></div>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="padding-large">
+                    <div id="control-element-checkbox-shadowing-checkbox"></div>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+<div id="control-element-panel-button" class="settings-panel">
+    <div class="inner-content">
+        <table cols="1" width="100%">
+            <tr>
+                <td class="padding-large">
+                    <label class="input-label"><%= scope.cellConnection%></label>
+                    <div id="control-element-button-cell-selection" class="input-row"></div>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+<div id="control-element-font" class="settings-panel">
+    <div class="inner-content">
+        <table cols="4" width="100%">
+            <tr>
+                <td class="padding-large">
+                    <div class="padding-small"><%= scope.font%></div>
+                    <div class="padding-small">
+                        <div id="control-element-fonts"></div>
+                    </div>
+                </td>
+                <td class="padding-large padding-left">
+                    <div class="padding-small"><%= scope.fontStyle%></div>
+                    <div class="padding-small">
+                        <div id="control-element-font-style" style="display: inline-block"></div>
+                    </div>
+                </td>
+                <td class="padding-large padding-left">
+                    <div class="padding-small"><%= scope.fontSize%></div>
+                    <div class="padding-small">
+                        <div id="control-element-font-size" style="display: inline-block"></div>
+                    </div>
+                </td>
+                <td class="padding-large padding-left">
+                    <div class="padding-small"><%= scope.fontColor%></div>
+                    <div class="padding-small">
+                        <div id="control-element-font-color" style="display: inline-block"></div>
+                    </div>
+                </td>
+            </tr>
+        </tr>
+            <tr>
+                <td class="padding-large">
+                    <div class="padding-small">
+                        <div id="control-element-stike-checkbox"></div>
+                    </div>
+                </td>
+                <td class="padding-large">
+                    <div class="padding-small">
+                        <div id="control-element-sup-checkbox"></div>
+                    </div>
+                </td>
+                <td class="padding-large" colspan="2">
+                    <div class="padding-small">
+                        <div id="control-element-sub-checkbox"></div>
+                    </div>
+                </td>
+            </tr>
+            <!-- <tr>
+                <td class="padding-large" colspan="4">
+                    <div class="padding-small">
+                        <label class="input-label"><%= scope.example%></label>
+                    </div>
+                    <div id="control-element-font-img" style="width: 300px; height: 80px; position: relative; margin: 0 auto;"></div>
+                </td>
+            </tr> -->
+        </table>
+    </div>
+</div>
+<div id="control-element-align" class="settings-panel">
+    <div class="inner-content">
+        <table cols="2" width="100%">
+            <tr>
+                <td>
+                    <div class="padding-small" style="display: flex;justify-content: space-between">
+                        <label class="input-label"><%= scope.horizontalAlign%></label>
+                        <div id="control-element-horizontal-align" style="display: inline-block"></div>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="padding-small" style="display: flex;justify-content: space-between">
+                        <label class="input-label"><%= scope.verticalAlign%></label>
+                        <div id="control-element-vertical-align" style="display: inline-block"></div>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="padding-small">
+                        <div id="control-element-text-direction">
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>

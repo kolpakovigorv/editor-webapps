@@ -1,0 +1,12 @@
+[
+  {"src": "ProgramInterface/Window.htm", "name": "Окно программы", "headername": "Интерфейс программы"},
+  {"src": "ProgramInterface/FileTab.htm", "name": "Вкладка Файл"},
+  {"src": "ProgramInterface/ViewTab.htm", "name": "Вкладка Вид"},
+  {"src": "ProgramInterface/PluginsTab.htm", "name": "Вкладка Плагины"},
+  {"src": "UsageInstructions/TableOfContents.htm", "name": "Оглавление", "headername": "Инструменты и настройки"},
+  {"src": "UsageInstructions/ViewDocInfo.htm", "name": "Просмотр сведений о документе"},
+  {"src": "UsageInstructions/SavePrintDownload.htm", "name": "Сохранение / скачивание / печать"},
+  {"src": "UsageInstructions/AdvancedSettings.htm", "name": "Дополнительные параметры"},
+  {"src": "UsageInstructions/WorkspaceNavigation.htm", "name": "Вид рабочего окна и инструменты навигации"},
+  {"src": "UsageInstructions/Search.htm", "name": "Функция поиска"}
+]

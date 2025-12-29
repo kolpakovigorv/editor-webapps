@@ -1,0 +1,264 @@
+// R7 [
+.float-off {
+    float: none!important;
+}
+
+.img-format {
+    /* Fallback */
+    // background-image: url("../img/formats.png");
+
+    /* Chrome/Edge/Opera/Samsung, Safari will fallback to this as well */
+    background-image: -webkit-image-set(
+        data-uri("../img/formats.png") 1x,
+        data-uri("../img/formats@1.25x.png") 1.25x,
+        data-uri("../img/formats@1.5x.png") 1.5x,
+        data-uri("../img/formats@1.75x.png") 1.75x,
+        data-uri("../img/formats@2x.png") 2x);
+
+    /* Standard use */
+    // background-image: image-set(data-uri('../img/formats.png') 1x, data-uri("../img/formats@2x.png") 2x);
+
+    background-size: 744px auto;
+    background-repeat: no-repeat;
+}
+
+.format-from-index(@index) {
+    background-position: -24px*@index 0;
+}
+/* Filter buttons panel */
+.thumb-list-filter-panel {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    padding: 5px 0;
+    margin-bottom: 12px;
+
+    > button {
+        border-bottom: 2px solid @text-normal;
+        background-color: transparent;//@background-primary-button
+        border-radius: initial;
+        color: @text-normal;
+        border-left: none;
+        border-top: none;
+        border-right: none;
+        padding: 0 36px;
+        font-size: 14px;
+        transition: all 300ms ease-out;
+
+        &:focus {
+            border-bottom: 2px solid orange;
+            color: orange;
+        }
+        &:hover {
+            border-bottom: 2px solid orange;
+            color: orange;
+        }
+    }
+    .tpl-active {
+        border-bottom: 2px solid orange;
+        color: orange;
+    }
+}
+/* Search panel */
+.thumb-list-search-wrap {
+    position: relative;
+    padding-top:15px;
+    padding-bottom:15px;
+    width: 300px;
+
+}
+
+.search-input {
+    padding: 15px;
+}
+
+.search-list {
+    position: absolute;
+    margin: 0;
+    padding: 0 10px 0 0;
+    list-style-type: none;
+    bottom: -245px;
+    left: 0;
+    display: none;
+    width: 100%;
+    max-width: 300px;
+    height: 260px;
+    border: 0.5px solid #aaa;
+    border-top: none;
+    background-color: @background-normal;
+    z-index: 1;
+    overflow: hidden;
+
+    &:hover {
+        display: block;
+    }
+
+    .search-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px;
+        color: @text-normal;
+        background-color:  inherit;/*@background-normal;*/
+        transition: background-color 300ms ease-out;
+        font-size: 14px;
+        width: 100%;
+        max-width: 300px;
+        cursor: pointer;
+
+        &:not(:nth-last-child(3)) {
+            border-bottom: 0.5px solid #aaa;
+        }
+
+        &:hover {
+            background-color: rgb(255 255 255 / 20%);
+        }
+
+        .search-icon {
+
+            .icon {
+                display: block;
+                float: left;
+                width: 24px;
+                height: 31px;
+                position: relative;
+                background-color: inherit;
+
+                &.docx {
+                    .format-from-index(0);
+                }
+
+                &.doc {
+                    .format-from-index(1);
+                }
+
+                &.odt {
+                    .format-from-index(2);
+                }
+
+                &.rtf {
+                    .format-from-index(3);
+                }
+
+                &.txt {
+                    .format-from-index(4);
+                }
+
+                &.htm {
+                    .format-from-index(5);
+                }
+
+                &.xlsx {
+                    .format-from-index(6);
+                }
+
+                &.xls {
+                    .format-from-index(7);
+                }
+                &.ods {
+                    .format-from-index(8);
+                }
+                &.csv {
+                    .format-from-index(9);
+                }
+
+                &.pptx {
+                    .format-from-index(6);
+                }
+                &.ppt {
+                    .format-from-index(11);
+                }
+                &.odp {
+                    .format-from-index(12);
+                }
+                &.pps {
+                    .format-from-index(13);
+                }
+                &.pdf {
+                    .format-from-index(14);
+                }
+                &.djvu {
+                    .format-from-index(15);
+                }
+                &.xps {
+                    .format-from-index(16);
+                }
+                &.xml {
+                    .format-from-index(17);
+                }
+                &.mht {
+                    .format-from-index(18);
+                }
+                &.epub {
+                    .format-from-index(19);
+                }
+                &.fb2 {
+                    .format-from-index(20);
+                }
+                &.dotx {
+                    .format-from-index(21);
+                }
+                &.xltx {
+                    .format-from-index(22);
+                }
+                &.potx {
+                    .format-from-index(23);
+                }
+                &.ott {
+                    .format-from-index(24);
+                }
+                &.ots {
+                    .format-from-index(25);
+                }
+                &.otp {
+                    .format-from-index(26);
+                }
+            /*&.pps {
+                    .format-from-index(27);
+                }*/
+                &.ppsx {
+                    .format-from-index(28);
+                }
+                &.docxf {
+                    .format-from-index(29);
+                }
+                &.oform {
+                    .format-from-index(30);
+                }
+            }
+        }
+        .search-info {
+            text-align: left;
+
+            > p {
+                margin: 0;
+                text-overflow: ellipsis;
+                overflow: hidden;
+            }
+            .title {
+                line-height: 14px;
+                word-break: break-word;
+                word-wrap: break-word;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                display: -webkit-box;
+                color: @text-normal;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+            }
+            .desc {
+                font-size: 11px;
+                color: @text-normal;
+            }
+        }
+        .search-date {
+            margin-left: auto;
+            font-size: 11px;
+            color: @text-normal;
+        }
+    }
+}
+.search-input-focus {
+    display: block;
+}
+// R7 ]

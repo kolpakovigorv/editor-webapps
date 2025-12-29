@@ -1,0 +1,323 @@
+.inactive {
+	display: none !important;
+}
+.screen-active {
+	display: block;
+}
+.screen-inactive {
+	display: none;
+}
+.box-row-cryptoprosign-watermark {
+	display: flex;
+	flex-wrap: nowrap;
+	margin: 0 -10px;
+	>* {
+		display: block;
+		padding: 0 10px;
+	}
+}
+.box-row-cryptoprosign {
+	display: flex;
+	flex-wrap: nowrap;
+	margin: 0 -10px;
+	>* {
+		display: block;
+		padding: 0 10px;
+	}
+}
+.box-col {
+	flex: 1 0 0%;
+}
+.box-col-auto {
+	flex: 0 0 auto;
+	width: auto;
+}
+.box-col-3 {
+	flex: 0 0 25%;
+	max-width: 25%;
+}
+.box-col-4 {
+	flex: 0 0 33.33333333333333%;
+	max-width: 33.33333333333333%;
+}
+.box-col-5 {
+	flex: 0 0 41.66666666666667%;
+	max-width: 41.66666666666667%;
+}
+.box-col-6 {
+	flex: 0 0 50%;
+	max-width: 50%;
+}
+.box-col-7 {
+	flex: 0 0 58.333333333333333%;
+	max-width: 58.333333333333333%;
+}
+.box-col-8 {
+	flex: 0 0 66.66666666666667%;
+	max-width: 66.66666666666667%;
+}
+.box-col-9 {
+	flex: 0 0 75%;
+	max-width: 75%;
+}
+.box-col-12 {
+	flex: 0 0 100%;
+	max-width: 100%;
+}
+.mb-1 {
+	margin-bottom: 10px;
+}
+.mb-2 {
+	margin-bottom: 20px;
+}
+.box-button {
+	display: block;
+	width: 100%;
+	height: 50px;
+}
+.text-center {
+	text-align: center;
+}
+.select-sign {
+	background-color: #97bdde !important;
+}
+.deactivate-btn {
+	opacity: 0.5;
+}
+#cryptoprosign-search {
+	-webkit-appearance: none;
+	appearance: none;
+	border: 1px solid #cbcbcb;
+	box-sizing: border-box;
+	border-radius: 2px;
+	padding: 0 6px;
+	margin: 0 0 8px;
+	font-size: 11px;
+	line-height: 22px;
+	width: 100%;
+	background-color: var(--background-normal);
+	&::placeholder {
+		color: var(--text-normal);
+	}
+}
+.cryptoprosign-info-title {
+	font-weight: 700;
+	font-size: 11px;
+	line-height: 22px;
+	color: #444444;
+	color: var(--text-normal, #444444);
+	margin: 0 0 8px;
+}
+#cryptoprosign-listbox {
+	box-sizing: border-box;
+	position: relative;
+	.cryptoprosign-list {
+		border: 1px solid #cbcbcb;
+		box-sizing: border-box;
+		border-radius: 1px;
+		height: 380px;
+		overflow-x: hidden;
+		overflow-y: auto;
+		.cryptoprosign-item {
+			display: block;
+			background-color: #fff;
+			background-color: var(--background-normal, #7d858c);
+			border-bottom: 1px solid #cbcbcb;
+			padding: 4px 6px 4px 16px;
+			position: relative;
+			cursor: pointer;
+			&::after {
+				position: absolute;
+				width: 6px;
+				height: 6px;
+				left: 6px;
+				top: 9px;
+				content: '';
+				display: block;
+				border-radius: 50%;
+			}
+		}
+		.cryptoprosign-item.cryptoprosign-selected {
+			background-color: #7d858c;
+			background-color: var(--highlight-button-pressed, #7d858c);
+			.cryptoprosign-subject {
+				color: #fff;
+				color: var(--text-normal, #fff);
+			}
+			.cryptoprosign-issuer {
+				color: #fff;
+				color: var(--text-normal, #fff);
+			}
+		}
+		.cryptoprosign-item.cryptoprosign-active {
+			&::after {
+				background-color: #85cd4e;
+			}
+		}
+		.cryptoprosign-item.cryptoprosign-inactive {
+			&::after {
+				background-color: #f53f15;
+			}
+			.cryptoprosign-subject {
+				color: rgba(68, 68, 68, 0.64);
+				color: var(--text-normal, rgba(68, 68, 68, 0.64));
+			}
+			.cryptoprosign-issuer {
+				color: rgba(125, 133, 140, 0.64);
+				color: var(--text-normal, rgba(125, 133, 140, 0.64));
+			}
+		}
+		.cryptoprosign-subject {
+			font-weight: 700;
+			font-size: 11px;
+			line-height: 15px;
+			color: #444444;
+			color: var(--text-normal, #444444);
+		}
+		.cryptoprosign-issuer {
+			font-size: 11px;
+			line-height: 15px;
+			color: #7d858c;
+			color: var(--text-normal, #7d858c);
+		}
+		.cryptoprosign-item.cryptoprosign-selected.cryptoprosign-inactive {
+			.cryptoprosign-subject {
+				color: rgba(255, 255, 255, 0.78);
+				color: var(--text-normal, rgba(255, 255, 255, 0.78));
+			}
+			.cryptoprosign-issuer {
+				color: rgba(255, 255, 255, 0.78);
+				color: var(--text-normal, rgba(255, 255, 255, 0.78));
+			}
+		}
+	}
+	.cryptoprosign-noresults {
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%);
+		position: absolute;
+		text-align: center;
+		color: #7d858c;
+		.cryptoprosign-noresults-title {
+			font-weight: 700;
+			font-size: 12px;
+			line-height: 15px;
+			text-align: center;
+			margin-bottom: 4px;
+		}
+		.cryptoprosign-noresults-desc {
+			font-size: 11px;
+			line-height: 14px;
+		}
+	}
+}
+#cryptoprosign-info {
+	height: 270px;
+	overflow-y: auto;
+	dl {
+		padding: 0;
+		margin: 0 0 6px;
+		font-size: 11px;
+		line-height: 15px;
+		overflow-wrap: break-word;
+		dt {
+			font-weight: 700;
+			color: #7d858c;
+			color: var(--text-normal, #7d858c);
+		}
+		dd {
+			color: #444444;
+			color: var(--text-normal, #444444);
+		}
+	}
+	span {
+		font-size: 11px;
+		line-height: 15px;
+		color: #7d858c;
+		color: var(--text-normal, #7d858c);
+		display: none;
+	}
+}
+#cryptoprosign-info.cryptoprosign-noresult {
+	dl {
+		display: none;
+	}
+	span {
+		display: block;
+	}
+}
+.cryptoprosign-settings-title {
+	font-weight: 700;
+	font-size: 11px;
+	line-height: 22px;
+	color: #444444;
+	color: var(--text-normal, #444444);
+	margin: 0 0 8px;
+}
+#cryptoprosign-settings {
+	dl {
+		padding: 0;
+		margin: 0 0 6px;
+		font-size: 11px;
+		line-height: 15px;
+		overflow-wrap: break-word;
+		dt {
+			font-weight: 400;
+		}
+		dd {
+			color: #444444;
+			color: var(--text-normal, #444444);
+		}
+	}
+	.cryptoprosign-default-text {
+		font-size: 11px;
+		line-height: 15px;
+		color: #7d858c;
+		color: var(--text-normal, #7d858c);
+		display: none;
+	}
+	select {
+		background-color: white;
+		background-color: var(--background-normal, white);
+		width: 100%;
+	}
+}
+#cryptoprosign-settings.cryptoprosign-noresult {
+	dl {
+		display: none;
+	}
+	.cryptoprosign-default-text {
+		display: block;
+	}
+}
+#cryptoprosign-watermark {
+	dl {
+		dt {
+			font-weight: 400;
+		}
+	}
+}
+.cryptoprosign-deactivated {
+	dt {
+		color: #7d858c;
+		color: var(--text-normal, #7d858c);
+	}
+	input {
+		color: #7d858c;
+		color: var(--text-normal, #7d858c);
+	}
+}
+#cryptoprosign-tsp {
+	-webkit-appearance: none;
+	appearance: none;
+	border: 1px solid #cbcbcb;
+	box-sizing: border-box;
+	border-radius: 2px;
+	padding: 0 6px;
+	margin: 0 0;
+	font-size: 11px;
+	line-height: 22px;
+	width: 100%;
+	background-color: #fff;
+	background-color: var(--background-normal, #fff);
+}

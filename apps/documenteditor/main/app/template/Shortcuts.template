@@ -1,0 +1,9 @@
+<style>
+.example {
+    display: none;
+}
+</style>
+
+<div>
+    <span>Example text</span>
+</div>

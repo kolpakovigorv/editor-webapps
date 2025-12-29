@@ -1,0 +1,227 @@
+.filter-dlg {
+
+  .combo-values {
+    width: 100%;
+    .display-flex; 
+    overflow: hidden;
+
+    .treeview {
+      border: @scaled-one-px-value-ie solid @input-border;
+      border: @scaled-one-px-value solid @input-border;
+      .item {
+        cursor: pointer;
+        &.selected {
+          background-color: @highlight-button-hover-ie;
+          background-color: @highlight-button-hover;
+          border-color: @highlight-button-hover-ie;
+          border-color: @highlight-button-hover;
+          color: @text-normal-ie;
+          color: @text-normal;
+          border-width: @scaled-one-px-value-ie 0;
+          border-width: @scaled-one-px-value 0;
+        }
+        .tree-item {
+          position: relative;
+          word-break: break-all;
+          min-height: 22px;
+          .padding-x(6px, 0);
+          &.date {
+            .padding-x(22px, 12px);
+          }
+          .name {
+            padding: 3px 0;
+            white-space: pre-wrap;
+          }
+          .btn-tree-caret {
+            .display-inline-block;
+            content: ' ';
+            width: 0;
+            height: 0;
+            border-color: transparent;
+            border-style: solid;
+            border-width: 3px 0 3px 3px;
+            border-left-color: var(--text-normal);
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            transform: translateY(-50%) rotate(90deg);
+            &.up {
+              transform: translateY(-50%) rotate(0deg);
+            }
+          }
+        }
+      }
+    }
+
+    &.shifted-right {
+      .treeview .item .tree-item {
+        .padding-left(22px);
+      }
+    }
+  }
+
+  .body {
+    .autofilter& {
+      padding: 0;
+      .box {
+        padding: 0;
+      }
+    }
+
+    & > div {
+      width: 100%;
+    }
+
+    .box > div {
+      .display-inline-block;
+      height: 100%;
+    }
+
+    .content-panel {
+      width: 100%;
+      padding-bottom: 10px;
+      .vertical-align-top;
+
+      label {
+        font-weight: normal;
+        .font-size-normal();
+
+        &.input-label {
+          .margin-bottom-0;
+          .vertical-align-middle;
+        }
+
+        &.header {
+          .font-weight-bold();
+        }
+      }
+
+      .autofilter& {
+        padding: 15px;
+        border-right: 1px solid @border-divider-ie;
+        border-right: @scaled-one-px-value solid @border-divider;
+        flex-direction: column;
+        justify-content: space-between;
+        .display-flex;
+
+        .rtl & {
+          border-right: 0;
+          border-left: 1px solid @border-divider-ie;
+          border-left: @scaled-one-px-value solid @border-divider;
+        }
+      }
+    }
+
+    #menu-container-filters > .dropdown-menu {
+      position: inherit !important;
+      left: 0 !important;
+      top: 0 !important;
+      width: 100%;
+      border: none;
+      .display-inline-block;
+      .box-shadow(none);
+    }
+    
+    .btn-placeholder {
+      width: 20px;
+      height: 20px;
+      .display-inline-block;
+
+      &:not(:first-child) {
+        .margin-left-1;
+      }
+
+      &.split {
+        width: 28px;
+      }
+
+      &.border {
+        border: @scaled-one-px-value-ie solid @border-regular-control-ie;
+        border: @scaled-one-px-value solid @border-regular-control;
+        width: 22px;
+        height: 22px;
+        .border-radius(1px);
+      }
+    }
+  }
+
+  .combo-container-1 {
+    .margin-top-15;
+  }
+
+  .combo-container-2 {
+    .margin-top-10;
+  }
+
+  .inline-block-and-middle {
+    .display-inline-block;
+    .vertical-align-top;
+  }
+
+  #id-search-begin-digital-combo,
+  #id-search-end-digital-combo {
+    width: 230px;
+    .display-inline-block;
+    .vertical-align-top;
+  }
+
+  #id-sd-cell-search-begin,
+  #id-sd-cell-search-end {
+    width: 230px;
+    .display-inline-block;
+  }
+
+  #id-and-radio {
+    .display-inline-block;
+    .margin-top-10
+  }
+
+  #id-or-radio {
+    .display-inline-block;
+  }
+
+  .separator {
+    width: 100%
+  }
+
+  #id-top10-type-combo,
+  #id-top10-count-spin,
+  #id-top10-item-combo, 
+  #id-cond-digital-combo, 
+  #id-input-digital-value1, 
+  #id-input-digital-value2 {
+    .display-inline-block; 
+    .vertical-align-middle;
+  }
+
+  #id-top10-lblby {
+    min-width: 40px; 
+    text-align: center; 
+    .display-inline-block; 
+    .vertical-align-middle;
+  }
+
+  #id-top10-fields-combo {
+    width: 100px;
+    .display-inline-block; 
+    .vertical-align-middle;
+  }
+}
+
+.date-filter {
+  .combo-container-1,
+  .combo-container-2 {
+    justify-content: space-between;
+    .display-flex;
+  }
+}
+
+#id-field-digital-combo {
+  width: 110px;
+  .vertical-align-middle;
+  .display-inline-block;
+}
+
+#id-label-digital-and {
+  .vertical-align-middle;
+}

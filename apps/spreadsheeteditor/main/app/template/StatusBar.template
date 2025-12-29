@@ -1,0 +1,44 @@
+<div class="statusbar">
+    <div id="status-tabs-scroll" class="status-group" dir="ltr">
+        <span id="status-btn-tabback"></span>
+        <span id="status-btn-tabnext"></span>
+    </div>
+    <div id="status-addtabs-box" class="status-group">
+        <span id="status-btn-addtab"></span>
+        <div class="cnt-tabslist">
+            <button id="status-btn-tabslist" type="button" class="btn small btn-toolbar dropdown-toggle" data-toggle="dropdown" data-hint="0" data-hint-direction="top" data-hint-offset="small" data-hint-title="N"></button>
+        </div>
+    </div>
+    <div id="status-zoom-box" class="status-group">
+        <div class="separator short"></div>
+        <span id="status-btn-zoomdown"></span>
+        <div class="cnt-zoom">
+            <div class="dropdown-toggle" data-toggle="dropdown" data-hint="0" data-hint-direction="top">
+                <label id="status-label-zoom" class="status-label">Zoom 100%</label>
+            </div>
+        </div>
+        <span id="status-btn-zoomup"></span>
+    </div>
+    <div id="status-math-box" class="status-group">
+        <div class="separator short"></div>
+        <label id="status-math-average">AVERAGE: 10</label>
+        <label id="status-math-count">COUNT: 3</label>
+        <label id="status-math-min">MIN: 1</label>
+        <label id="status-math-max">MAX: 5</label>
+        <label id="status-math-sum">SUM: 5</label>
+    </div>
+    <div id="status-filtered-box" class="status-group">
+        <div class="separator short"></div>
+        <label id="status-filtered-records"></label>
+    </div>
+    <div id="status-sheets-bar-box">
+        <div id="status-sheets-bar" class="status-group"></div>
+    </div>
+    <div id="status-number-of-sheet">
+        <label id="label-sheets" class="status-label"></label>
+    </div>
+    <div id="status-action">
+        <div class="separator short"></div>
+        <label id="label-action" class="status-label"></label>
+    </div>
+</div>

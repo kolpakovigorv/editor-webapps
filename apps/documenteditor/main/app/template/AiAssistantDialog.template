@@ -1,0 +1,337 @@
+<!--
+Классы для управления видимостью элементов на разных страницах
+Если указано несколько - то элементы будут видны на нескольких страницах
+ai-actions
+ai-actionsForEmptyParapgraph
+ai-loading
+ai-error
+ai-result
+ai-resultForEmptyParapgraph
+ai-spellCheckResult
+ai-spellCheckWithExplanations
+ai-spellCheckWithoutCorrections
+-->
+<div class="box" id="id-dlg-aiassistant">
+    <div id="id-dlg-aiassistant-main" class="flex-col">
+        <!-- Заголовок окна-->
+        <div id="aiassistant-title" class="flex-row header">
+            <div class="title">
+                <%= scope.i18nAssistant %>
+            </div>
+            <a href="#" id="aiassistant-btn-toggle-explanations" class="ai-spellCheckResult ai-spellCheckWithExplanations" data-action="toggle-explanations">
+                <span id="aiassistant-explanations-count"></span>
+            </a>
+            <div class="grow"></div>
+            <button class="btn large btn-icon close dlg-aiassistant-close-button">
+                <%= scope.icons.closeIcon %>
+            </button>
+        </div>
+
+        <div id="aiassistant-chat" class="flex-col ai-loading ai-error ai-result ai-resultForEmptyParapgraph
+            ai-spellCheckResult ai-spellCheckWithExplanations ai-spellCheckWithoutCorrections">
+            <!-- Контейнер для сообщений в чате -->
+            <div id="aiassistant-chat-container" class="flex-col">
+                {Тут будет html сообщений в чате}
+            </div>
+        </div>
+
+        <div id="aiassistant-delimeter" class="flex-row ai-result ai-resultForEmptyParapgraph ai-spellCheckResult ai-spellCheckWithExplanations ai-spellCheckWithoutCorrections">
+            <!-- Дополнительный текст -->
+            <div class="additional-text-row">
+                <div class="additional-text ai-result ai-resultForEmptyParapgraph ai-spellCheckResult ai-spellCheckWithExplanations ai-spellCheckWithoutCorrections">
+                    <%= scope.i18nNotification %>
+                </div>
+            </div>
+        </div>
+
+        <div id="aiassistant-actions">
+            <!-- Кнопки с доступными действиями для непустого абзаца -->
+            <div class="ai-actions">
+                <div class="aiassistant-actions-buttons">
+                    <div class="ai-action-btn-container">
+                        <button type="button" class="btn btn-secondary auto ai-action-btn" id="aiassistant-btn-action-check-spelling" data-action="check-spelling">
+                            <div class="ai-action-btn-icon">
+                                <%= scope.icons.spellCheckIcon %>
+                            </div>
+                            <div class="ai-action-btn-text">
+                                <%= scope.i18nActionCheckSpelling %>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="ai-action-btn-container">
+                        <button type="button" class="btn btn-secondary auto ai-action-btn" id="aiassistant-btn-action-rephrase" data-action="quick-rephrase">
+                            <div class="ai-action-btn-icon">
+                                <%= scope.icons.rephraseIcon %>
+                            </div>
+                            <div class="ai-action-btn-text">
+                                <%= scope.i18nRephrase %>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="ai-action-btn-container">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-secondary ai-action-btn dropdown-toggle" id="aiassistant-btn-action-formal-style" data-toggle="dropdown">
+                                <div class="ai-action-btn-icon">
+                                    <%= scope.icons.formalStyleIcon %>
+                                </div>
+                                <div class="ai-action-btn-text">
+                                    <%= scope.i18nStyleChange %>
+                                </div>
+                                <div class="btn-group dropdown-menu-icon" id="dropdown-menu-icon-style">
+                                    <div type="button" class="btn">
+                                        <%= scope.icons.dropMenuIcon %>
+                                    </div>
+                                </div>
+                            </button>
+                            <ul class="dropdown-menu pull-right" role="menu">
+                                <li><a href="#" data-action="quick-style" data-action-value="style_formal"><%= scope.i18nFormal %></a></li>
+                                <li><a href="#" data-action="quick-style" data-action-value="style_casual"><%= scope.i18nCasual %></a></li>
+                                <li><a href="#" data-action="quick-style" data-action-value="style_creative"><%= scope.i18nFairytale %></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="ai-action-btn-container">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-secondary ai-action-btn dropdown-toggle" id="aiassistant-btn-action-english-translate" data-toggle="dropdown">
+                                <div class="ai-action-btn-icon">
+                                    <%= scope.icons.englishTranslateIcon %>
+                                </div>
+                                <div class="ai-action-btn-text">
+                                    <%= scope.i18nTranslate %>
+                                </div>
+                                <div class="btn-group dropdown-menu-icon" id="dropdown-menu-icon-language">
+                                    <div type="button" class="btn">
+                                        <%= scope.icons.dropMenuIcon %>
+                                    </div>
+                                </div>
+                            </button>
+                            <ul class="dropdown-menu pull-right" role="menu">
+                                <li><a href="#" data-action="quick-translate" data-action-value="en"><%= scope.i18nEnglish %></a></li>
+                                <li><a href="#" data-action="quick-translate" data-action-value="de"><%= scope.i18nGerman %></a></li>
+                                <li><a href="#" data-action="quick-translate" data-action-value="fr"><%= scope.i18nFrench %></a></li>
+                                <li><a href="#" data-action="quick-translate" data-action-value="it"><%= scope.i18nItalian %></a></li>
+                                <li><a href="#" data-action="quick-translate" data-action-value="es"><%= scope.i18nSpanish %></a></li>
+                                <li><a href="#" data-action="quick-translate" data-action-value="pt"><%= scope.i18nPortuguese %></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="ai-action-btn-container">
+                        <button type="button" class="btn btn-secondary auto ai-action-btn" id="aiassistant-btn-action-shorten-content" data-action="quick-shorten-content">
+                            <div class="ai-action-btn-icon">
+                                <%= scope.icons.shortenContentIcon %>
+                            </div>
+                            <div class="ai-action-btn-text">
+                                <%= scope.i18nShortenContent %>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="ai-action-btn-container">
+                        <button type="button" class="btn btn-secondary auto ai-action-btn" id="aiassistant-btn-action-argument-content" data-action="quick-augment-content">
+                            <div class="ai-action-btn-icon">
+                                <%= scope.icons.augmentContentIcon %>
+                            </div>
+                            <div class="ai-action-btn-text">
+                                <%= scope.i18nAugmentContent %>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-actionsForEmptyParapgraph flex-col">
+                <!-- Кнопки с доступными действиями для пустого абзаца -->
+                <div class="aiassistant-actions-buttons">
+                    <div class="ai-action-btn-container">
+                        <button type="button" class="btn btn-secondary auto ai-action-btn" data-action="quick-short-summary">
+                            <div class="ai-action-btn-icon">
+                                <%= scope.icons.shortSummaryIcon %>
+                            </div>
+                            <div class="ai-action-btn-text">
+                                <%= scope.i18nShortSummary %>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="ai-action-btn-container">
+                        <button type="button" class="btn btn-secondary auto ai-action-btn" data-action="quick-presentation-plan">
+                            <div class="ai-action-btn-icon">
+                                <%= scope.icons.presentationPlanIcon %>
+                            </div>
+                            <div class="ai-action-btn-text">
+                                <%= scope.i18nPresentationPlan %>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="ai-action-btn-container">
+                        <button type="button" class="btn btn-secondary auto ai-action-btn" data-action="quick-facts-only">
+                            <div class="ai-action-btn-icon">
+                                <%= scope.icons.factsIcon %>
+                            </div>
+                            <div class="ai-action-btn-text">
+                                <%= scope.i18nFactsOnly %>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                <p><%= scope.i18nWelcome %></p>
+            </div>
+
+            <div class="ai-error">
+                <!-- Кнопки с доступными действиями при ошибке загрузки -->
+                <button type="button" class="btn large auto ai-btn-action-ext" data-action="try-again">
+                    <div class="btn-action-body">
+                        <%= scope.i18nTryAgain %>
+                    </div>
+                </button>
+            </div>
+
+            <div class="ai-result ai-resultForEmptyParapgraph ai-spellCheckResult ai-spellCheckWithExplanations ai-spellCheckWithoutCorrections flex-row">
+                <!-- Кнопки с доступными действиями после выполнения запроса к ИИ -->
+                <div class="ai-result flex-row grow">
+                    <!-- Кнопки с доступными действиями при успешном завершении корректировки -->
+                    <button type="button" class="btn large btn-text-default auto btn-primary" data-action="replace">
+                        <%= scope.icons.checkIcon %>
+                        <%= scope.i18nReplace %>
+                    </button>
+                    <button type="button" class="btn large btn-secondary auto" data-action="insert-after">
+                        <%= scope.icons.insertAfterIcon %>
+                        <%= scope.i18nInsertAfter %>
+                    </button>
+                    <button type="button" class="btn large btn-secondary" data-action="copy">
+                        <%= scope.icons.copyIcon %>
+                    </button>
+                </div>
+                <div class="ai-resultForEmptyParapgraph flex-row grow">
+                    <!-- Кнопки с доступными действиями для пустого абзаца при успешном запросе к ИИ -->
+                    <button type="button" class="btn large btn-text-default auto btn-primary" data-action="replace">
+                        <%= scope.icons.checkIcon %>
+                        <%= scope.i18nInsert %>
+                    </button>
+                    <button type="button" class="btn large btn-secondary" data-action="copy">
+                        <%= scope.icons.copyIcon %>
+                    </button>
+                </div>
+                <div class="ai-spellCheckResult ai-spellCheckWithExplanations ai-spellCheckWithoutCorrections grow">
+                    <!-- Кнопки с доступными действиями при успешном завершении корректировки -->
+                    <div class="ai-spellCheckResult ai-spellCheckWithExplanations flex-row">
+                        <button type="button" class="btn large btn-text-default auto btn-primary" id="aiassistant-btn-replace-continue" data-action="replace-misspelled-paragraph-and-continue">
+                            <%= scope.icons.checkIcon %>
+                            <%= scope.i18nReplaceAndContinue %>
+                        </button>
+                        <button type="button" class="btn large btn-secondary auto" id="aiassistant-btn-replace" data-action="replace-misspelled-paragraph">
+                            <%= scope.icons.checkIcon %>
+                            <%= scope.i18nReplace %>
+                        </button>
+                        <button type="button" class="btn large btn-secondary" id="aiassistant-btn-copy" data-action="copy-misspelled-paragraph">
+                            <%= scope.icons.copyIcon %>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex-row">
+                    <div class="ai-spellCheckResult ai-spellCheckWithExplanations ai-spellCheckWithoutCorrections ai-result ai-resultForEmptyParapgraph">
+                        <button type="button" class="btn large auto ai-btn-action-ext" id="aiassistant-btn-next-paragraph" data-action="next-paragraph">
+                            <div class="btn-action-body">
+                                <%= scope.i18nNextParagraph %>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="btn-group" id="fast-request-button">
+                        <!-- Кнопка для быстрого запроса к ИИ -->
+                        <button>
+                            <%= scope.icons.fastRequestIcon %>
+                        </button>
+                        <ul>
+                            <li data-action="quick-rephrase">
+                                <%= scope.icons.rephraseIcon %>
+                                <%= scope.i18nRephrase %>
+                            </li>
+                            <li>
+                                <%= scope.icons.formalStyleIcon %>
+                                <%= scope.i18nStyleChange %>
+                                <ul>
+                                    <li data-action="quick-style" data-action-value="style_formal">
+                                        <%= scope.i18nFormal %>
+                                    </li>
+                                    <li data-action="quick-style" data-action-value="style_casual">
+                                        <%= scope.i18nCasual %>
+                                    </li>
+                                    <li data-action="quick-style" data-action-value="style_creative">
+                                        <%= scope.i18nFairytale %>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li>
+                                <%= scope.icons.englishTranslateIcon %>
+                                <%= scope.i18nTranslate %>
+                                <ul>
+                                    <li data-action="quick-translate" data-action-value="en">
+                                        <%= scope.i18nEnglish %>
+                                    </li>
+                                    <li data-action="quick-translate" data-action-value="de">
+                                        <%= scope.i18nGerman %>
+                                    </li>
+                                    <li data-action="quick-translate" data-action-value="fr">
+                                        <%= scope.i18nFrench %>
+                                    </li>
+                                    <li data-action="quick-translate" data-action-value="it">
+                                        <%= scope.i18nItalian %>
+                                    </li>
+                                    <li  data-action="quick-translate" data-action-value="es">
+                                        <%= scope.i18nSpanish %>
+                                    </li>
+                                    <li  data-action="quick-translate" data-action-value="pt">
+                                        <%= scope.i18nPortuguese %>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li data-action="quick-shorten-content">
+                                <%= scope.icons.shortenContentIcon %>
+                                <%= scope.i18nShortenContent %>
+                            </li>
+                            <li data-action="quick-augment-content">
+                                <%= scope.icons.augmentContentIcon %>
+                                <%= scope.i18nAugmentContent %>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="textarea-container">
+            <!-- Поле для ввода запроса к ИИ -->
+            <div id="aiassistant-query-textarea"></div>
+            <div class="aiassistant-query-textarea-buttons-container">
+                <button type="button" class="btn large btn-icon" id="custom-request">
+                    <div class="icon-arrow-up" data-action="custom-request">
+                        <%= scope.icons.arrowUpIcon %>
+                    </div>
+                    <div class="icon-stop" data-action="abort-request">
+                        <%= scope.icons.stopIcon %>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="id-dlg-aiassistant-explanations" class="ai-spellCheckWithExplanations">
+        <!-- Правая колонка для работы с исправлениями -->
+        <div class="flex-row ai-explanations-header">
+            <button type="button" class="btn large btn-icon ai-explanation-switch-btn" id="aiassistant-btn-previous" data-action="previous-explanation">
+                <%= scope.icons.leftIcon %>
+            </button>
+            <div id="aiassistant-explanations-progress" class="title"></div>
+            <button type="button" class="btn large btn-icon ai-explanation-switch-btn" id="aiassistant-btn-next" data-action="next-explanation">
+                <%= scope.icons.rightIcon %>
+            </button>
+            <div class="grow"></div>
+            <div>
+                <button type="button" class="btn large btn-icon" id="aiassistant-btn-toggle-explanations-sidebar" data-action="toggle-explanations">
+                    <%= scope.icons.sidebarIcon %>
+                </button>
+            </div>
+        </div>
+        <div class="flex-col grow" id="id-dlg-aiassistant-explanations-content">
+        </div>
+    </div>
+</div>

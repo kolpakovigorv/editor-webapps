@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Вкладка Функция поиска</title>
+        <meta name="description" content="Знакомство с пользовательским интерфейсом редактора документов - Вкладка Функция поиска">
+        <link rel="stylesheet" href="../editor.css">
+        <script src="../callback.js"></script>
+        <script src="../search/js/page-search.js"></script>
+        <style>
+            table {
+            width: 100%;
+            max-width: 700px;
+            border: 1px solid #949494;
+            }
+
+            th,
+            td {
+            border: 1px solid #949494;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="mainpart">
+        <div class="search-field">
+            <input id="search" class="searchBar" placeholder="Поиск" type="text" onkeypress="doSearch(event)">
+        </div>
+            <h1>Функция поиска</h1>
+            <p>Чтобы найти нужные символы, слова или фразы, использованные в документе, который вы в данный момент редактируете, откройте вкладку <img src="../images/search_pdf.png" alt="Поиск"> <strong>Поиск</strong> на левой панели или кнопку <img src="../images/header_search_pdf.png" alt="Поиск"> <strong>Поиск</strong> в правом верхнем углу. Вы также можете использовать сочетание клавиш <strong>Ctrl+F</strong> (<strong>Command+F</strong> для MacOS), чтобы открыть маленькую панель поиска, или сочетание клавиш <strong>Ctrl+H</strong>, чтобы открыть расширенную панель поиска.</p>
+            <p>В правом верхнем углу рабочей области откроется маленькая панель <strong>Поиск</strong>.</p>
+            <div class="onlineDocumentFeatures">
+                <p>Маленькая панель <strong>Поиск</strong>:</p>
+                <p><img alt="Поиск" src="../images/smallsearch.png" /></p>
+            </div>
+            <p>Чтобы открыть дополнительные параметры, нажмите кнопку <img src="../images/more_btn_pdf.png" alt="Дополнительные параметры"> или используйте сочетание клавиш <strong>Ctrl+H</strong>.</p>
+            <div class="onlineDocumentFeatures">
+                <p>Расширенная панель <strong>Поиск</strong>:</p>
+                <p><img alt="Поиск" src="../images/advancedsearch.png" /></p>
+            </div>
+            <ol>
+                <li>Введите запрос в соответствующее поле ввода данных <strong>Поиск</strong>.</li>
+                <li>Для навигации по найденным вхождениям нажмите одну из кнопок со стрелками. Кнопка <img src="../images/search_down_btn.png" alt="Стрелка вниз"> показывает следующее вхождение, а кнопка <img src="../images/search_up_btn.png" alt="Стрелка вверх"> показывает предыдущее.</li>
+                <li>Задайте параметры поиска, отметив нужные опции, расположенные под полями ввода:
+                    <ul>
+                        <li><strong>С учетом регистра</strong> — используется для поиска только тех вхождений, которые набраны в таком же регистре, что и ваш запрос, (например, если вы ввели запрос «Редактор», такие слова, как «редактор» или «РЕДАКТОР» и т.д. не будут найдены).</li>
+                        <li><strong>Только слово целиком</strong> — используется для подсветки только слов целиком.</li>
+                    </ul>
+                </li>
+            </ol>
+            <p>Все вхождения будут подсвечены в файле и показаны в виде списка на вкладке <strong>Поиск</strong> левой панели. Используйте список для перехода к нужному вхождению или используйте кнопки навигации  <img src="../images/search_down_btn.png" alt="Стрелка вниз"> и <img src="../images/search_up_btn.png" alt="Стрелка вверх">.</p>
+            <p><strong>Редактор документов</strong> поддерживает поиск специальных символов. Чтобы найти специальный символ, введите его в поле поиска.</p>
+            <p>Список специальных символов, которые можно использовать в поиске</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Специальный символ</th>
+                        <th>Описание</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>^l</td>
+                        <td>Разрыв строки</td>
+                    </tr>
+                    <tr>
+                        <td>^t</td>
+                        <td>Позиция табуляции</td>
+                    </tr>
+                    <tr>
+                        <td>^?</td>
+                        <td>Любой символ</td>
+                    </tr>
+                    <tr>
+                        <td>^#</td>
+                        <td>Любая цифра</td>
+                    </tr>
+                    <tr>
+                        <td>^$</td>
+                        <td>Любая буква</td>
+                    </tr>
+                    <tr>
+                        <td>^n</td>
+                        <td>Разрыв колонки</td>
+                    </tr>
+                    <tr>
+                        <td>^e</td>
+                        <td>Концевая сноска</td>
+                    </tr>
+                    <tr>
+                        <td>^f</td>
+                        <td>Сноска</td>
+                    </tr>
+                    <tr>
+                        <td>^g</td>
+                        <td>Графический элемент</td>
+                    </tr>
+                    <tr>
+                        <td>^m</td>
+                        <td>Разрыв страницы</td>
+                    </tr>
+                    <tr>
+                        <td>^~</td>
+                        <td>Неразрывный дефис</td>
+                    </tr>
+                    <tr>
+                        <td>^s</td>
+                        <td>Неразрывный пробел</td>
+                    </tr>
+                    <tr>
+                        <td>^^</td>
+                        <td>Символ Крышечка</td>
+                    </tr>
+                    <tr>
+                        <td>^w</td>
+                        <td>Любой пробел</td>
+                    </tr>
+                    <tr>
+                        <td>^+</td>
+                        <td>Тире</td>
+                    </tr>
+                    <tr>
+                        <td>^=</td>
+                        <td>Дефис</td>
+                    </tr>
+                    <tr>
+                        <td>^y</td>
+                        <td>Любая черточка</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </body>
+</html>

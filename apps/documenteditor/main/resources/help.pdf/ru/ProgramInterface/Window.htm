@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Окно программы</title>
+        <meta name="description"  content="Знакомство с пользовательским интерфейсом редактора документов - Вкладка Окно программы" />
+        <link rel="stylesheet" href="../editor.css" />
+        <script src="../callback.js"></script>
+        <script src="../search/js/page-search.js"></script>
+    </head>
+    <body>
+        <div class="mainpart">
+            <div class="search-field">
+                <input id="search" class="searchBar" placeholder="Поиск" type="text" onkeypress="doSearch(event)" />
+            </div>
+            <h1>Окно программы</h1>
+            <p>В <strong>редакторе документов</strong> используется вкладочный интерфейс, в котором команды редактирования сгруппированы во вкладки по функциональности.</p>
+            <p>Окно онлайн-редактора:</p>
+            <p><img src="../images/window_online.png" alt="Окно онлайн-редактора" /></p>
+            <p>Окно десктопного редактора:</p>
+            <p><img src="../images/window_desktop.png" alt="Окно десктопного редактора" /></p>
+            <p>Интерфейс редактора состоит из следующих основных элементов:</p>
+            <ol>
+                <li>
+                    <p>В <strong>Шапке редактора</strong> отображается логотип, вкладки открытых документов, название документа и вкладки меню.</p>
+                    <p>В правой части <strong>Шапки редактора</strong> отображается аватар/имя пользователя и следующие кнопки:</p>
+                    <ul>
+                        <li>
+                            <p><img src="../images/print_pdf.png" alt="Напечатать файл"> <strong>Напечатать файл</strong> — позволяет <a href="../UsageInstructions/SavePrintDownload.htm#anchor-print-pdf" onclick="onhyperlinkclick(this)">распечатать документ</a>.</p>
+                        </li>
+                        <li>
+                            <p><img src="../images/fastprint_pdf.png" alt="Быстрая печать"> <strong>Быстрая печать</strong> (доступно только в <em>десктопной версии</em>) — печать всего документа на последнем выбранном принтере или на принтере по умолчанию.</p>
+                        </li>
+                        <li>
+                            <p><img src="../images/documents_pdf.png" alt="Открыть расположение файла"> <strong>Открыть расположение файла</strong> — в <em>десктопной версии</em> позволяет открыть в окне <strong>Проводника</strong> папку, в которой сохранен файл. В <em>онлайн-версии</em> позволяет открыть в новой вкладке браузера папку модуля <strong>Р7-Диск</strong>, в которой сохранен файл.</p>
+                        </li>
+                        <li>
+                            <p><img src="../images/download_pdf.png" alt="Скачать файл"> <strong>Скачать файл</strong> (доступно только в <em>онлайн-версии</em>) — скачивание документа на локальную машину.</p>
+                        </li>
+                        <li>
+                            <p><img src="../images/header_search_pdf.png" alt="Поиск"> <strong>Поиск</strong> — позволяет искать в документе определенное слово, символ и т.д.</p>
+                        </li>
+                    </ul>
+                    <p>Кнопки <img src="../images/print_pdf.png" alt="Напечатать файл"> <strong>Напечатать файл</strong> и <img src="../images/fastprint_pdf.png" alt="Быстрая печать"> <strong>Быстрая печать</strong> доступны при соответствующей настройке в разделе <strong>Дополнительные параметры</strong> (<em><strong>Файл &rarr; Дополнительные параметры</strong></em>).</p>
+                </li>
+                <li>
+                    <p>На <strong>Верхней панели инструментов</strong> отображается набор команд редактирования в зависимости от выбранной вкладки меню. Доступны следующие вкладки: 
+                        <a href="../ProgramInterface/FileTab.htm" onclick="onhyperlinkclick(this)">Файл</a>,
+                        <a href="../ProgramInterface/ViewTab.htm" onclick="onhyperlinkclick(this)">Вид</a>,
+                        <a href="../ProgramInterface/PluginsTab.htm" onclick="onhyperlinkclick(this)">Плагины</a>.
+                    </p>
+                </li>
+                <li>
+                    <p>На <strong>Левой панели</strong> находятся следующие вкладки:</p>
+                    <ul>
+                        <li>
+                            <p><img src="../images/search_pdf.png" alt="Поиск"> <strong>Поиск</strong> — позволяет использовать инструмент <a href="../UsageInstructions/Search.htm" onclick="onhyperlinkclick(this)">поиска</a>;</p>
+                        </li>
+                        <li>
+                            <p><img src="../images/chat_pdf.png" alt="Чат"> <strong>Чат</strong> — (доступно только в <em>онлайн-версии</em>) позволяет открыть панель Чата;</p>
+                        </li>
+                        <li>
+                            <p><img src="../images/navigation_pdf.png" alt="Заголовки"> <strong>Заголовки</strong> — позволяет перейти в панель <a href="../UsageInstructions/TableOfContents.htm" onclick="onhyperlinkclick(this)">Заголовки</a> для управления заголовками;</p>
+                        </li>
+                        <li>
+                            <p><img src="../images/sketches_pages_pdf.png" alt="Эскизы страниц"> <strong>Эскизы страниц</strong> — позволяет просматривать документ в виде эскизов страниц;</p>
+                        </li>
+                        <li>
+                            <p><img src="../images/about_pdf.png" alt="О программе"> <strong>О программе</strong> — (доступно только в <em>онлайн-версии</em>) позволяет посмотреть информацию о программе.</p>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <p>В <strong>Рабочей области</strong> вы можете просматривать содержимое документа.</p>
+                </li>
+                <li>
+                    <p>Горизонтальная и вертикальная <strong>Полосы прокрутки</strong> позволяют прокручивать текущий лист вверх/вниз и влево/вправо.</p>
+                    <div class="note-box">
+                        <p><img src="../images/prompt.png" alt="Подсказка" /> Подсказка!</p>
+                        <p>Для удобства вы можете скрыть некоторые элементы и снова отобразить их при необходимости. Для получения дополнительной информации о настройке параметров представления обратитесь к <a href="../UsageInstructions/WorkspaceNavigation.htm" onclick="onhyperlinkclick(this)">этой странице</a>.</p>
+                    </div>
+                </li>
+                <li>
+                    <p>В <strong>Строке состояния</strong>, расположенной внизу окна редактора, находится указатель номера страницы, общее количество страниц, абзацев, слов, символов (символов и пробелов) в документе. С её помощью также можно переключаться между инструментами, а также настроить <a href="../UsageInstructions/WorkspaceNavigation.htm" onclick="onhyperlinkclick(this)">масштаб</a>.</p>
+                </li>
+            </ol>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,45 @@
+<div id="view-left-menu" class="tool-menu left">
+    <div class="tool-menu-btns">
+        <button id="left-btn-searchbar" class="btn btn-category" data-hint="0" data-hint-direction="right" data-hint-offset="big" content-target="left-panel-search">
+            <custom-icon cls="icon uni-scale toolbar__icon btn-menu-search"></custom-icon>
+        </button>
+        <!-- /** coauthoring begin **/ -->
+        <button id="left-btn-comments" class="btn btn-category" data-hint="0" data-hint-direction="right" data-hint-offset="big" content-target="left-panel-comments">
+            <custom-icon cls="icon uni-scale toolbar__icon btn-menu-comments"></custom-icon>
+        </button>
+        <button id="left-btn-chat" class="btn btn-category" data-hint="0" data-hint-direction="right" data-hint-offset="big" content-target="left-panel-chat">
+            <custom-icon cls="icon uni-scale toolbar__icon btn-menu-chat"></custom-icon>
+        </button>
+        <!-- /** coauthoring end **/ -->
+        <button id="left-btn-plugins" class="btn btn-category" data-hint="0" data-hint-direction="right" data-hint-offset="big" content-target="">
+            <custom-icon cls="icon uni-scale toolbar__icon btn-menu-plugin"></custom-icon>
+        </button>
+        <button id="left-btn-navigation" class="btn btn-category" data-hint="0" data-hint-direction="right" data-hint-offset="big" content-target="" data-layout-name="leftMenu-navigation">
+            <custom-icon cls="icon uni-scale toolbar__icon btn-menu-navigation"></custom-icon>
+        </button>
+        <button id="left-btn-permission" class="btn btn-category" data-hint="0" data-hint-direction="right" data-hint-offset="big" content-target="">
+            <custom-icon cls="icon uni-scale toolbar__icon btn-lock"></custom-icon>
+        </button> <!-- /** R7 **/ -->
+        <button id="left-btn-thumbnails" class="btn btn-category" data-hint="0" data-hint-direction="right" data-hint-offset="big" content-target="">
+            <custom-icon cls="icon uni-scale toolbar__icon btn-menu-thumbs"></custom-icon>
+        </button>
+        <button id="left-btn-support" class="btn btn-category" data-hint="0" data-hint-direction="right" data-hint-offset="big" content-target="">
+            <custom-icon cls="icon uni-scale toolbar__icon btn-menu-support"></custom-icon>
+        </button>
+        <button id="left-btn-about" class="btn btn-category" data-hint="0" data-hint-direction="right" data-hint-offset="big" content-target="">
+            <custom-icon cls="icon uni-scale toolbar__icon btn-menu-about"></custom-icon>
+        </button>
+    </div>
+    <div class="left-panel" style="">
+        <div id="left-panel-search" class="" style="display: none;"></div>
+        <!-- /** coauthoring begin **/ -->
+        <div id="left-panel-comments" class="" style="display: none;"></div>
+        <div id="left-panel-chat" class="" style="display: none;"></div>
+        <!-- /** coauthoring end **/ -->
+        <div id="left-panel-navigation" class="" style="display: none; height: 100%;"></div>
+        <div id="left-panel-permission" class="" style="display: none; height: 100%;"></div> <!-- /** R7 **/ -->
+        <div id="left-panel-thumbnails" class="" style="display: none; height: 100%;"></div>
+        <div id="left-panel-permission" class="" style="display: none; height: 100%;"></div> <!-- /** R7 **/ -->
+        <div id="left-panel-plugins" class="" style="display: none; height: 100%;"></div>
+    </div>
+</div>

@@ -1,0 +1,6 @@
+{
+    "compilerOptions": {
+        "baseUrl": "./apps"
+    },
+    "include": ["./apps/**/*"]
+}

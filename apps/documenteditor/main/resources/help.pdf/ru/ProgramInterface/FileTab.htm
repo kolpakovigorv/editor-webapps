@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Вкладка Файл</title>
+        <meta name="description" content="Знакомство с пользовательским интерфейсом редактора документов - Вкладка Файл">
+        <link rel="stylesheet" href="../editor.css">
+        <script src="../callback.js"></script>
+        <script src="../search/js/page-search.js"></script>
+        <style>
+            table {
+                width: 100%;
+                max-width: 700px;
+            }
+            table,
+            th,
+            td {
+                border: 1px solid rgb(148, 148, 148);
+            }
+            .centered {
+                text-align: center;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="mainpart">
+        <div class="search-field">
+            <input id="search" class="searchBar" placeholder="Поиск" type="text" onkeypress="doSearch(event)">
+        </div>
+            <h1>Вкладка Файл</h1>
+            <p><strong>Вкладка Файл</strong> позволяет выполнить некоторые базовые операции с текущим файлом.</p>
+            <div class="onlineDocumentFeatures">
+                <p>Окно онлайн-редактора:</p>
+                <p><img alt="Вкладка Файл онлайн-редактора" src="../images/filetab_online.png" /></p>
+            </div>
+            <div class="desktopDocumentFeatures">
+                <p>Окно десктопного редактора:</p>
+                <p><img alt="Вкладка Файл десктопного редактора" src="../images/filetab_desktop.png" /></p>
+            </div>
+            <p>С помощью этой вкладки вы можете выполнить следующие действия:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th rowspan="2">Действие/ функция</th>
+                        <th colspan="2" >Версия продукта</th>
+                        <th rowspan="2">Описание</th>
+                    </tr>
+                    <tr>
+                        <th>Онлайн</th>
+                        <th>Десктоп</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Закрыть меню</td>
+                        <td colspan="2" class="centered">+</td>
+                        <td>Закрыть вкладку <strong>Файл</strong> и перейти на вкладку <strong>Вид</strong></td>
+                    </tr>
+                    <tr>
+                        <td><a href="../UsageInstructions/SavePrintDownload.htm#anchor-save-pdf" onclick="onhyperlinkclick(this)">Сохранить</a></td>
+                        <td class="centered">—</td>
+                        <td class="centered">+</td>
+                        <td>Сохранить текущий файл в текущем формате и местоположении</td>
+                    </tr>
+                    <tr>
+                        <td><a href="../UsageInstructions/SavePrintDownload.htm#anchor-download-pdf"  onclick="onhyperlinkclick(this)">Скачать как</a></td>
+                        <td class="centered">+</td>
+                        <td class="centered">—</td>
+                        <td>Сохранить документ в выбранном формате на жёстком диске компьютера</td>
+                    </tr>
+                    <tr>
+                        <td><a href="../UsageInstructions/SavePrintDownload.htm#anchor-save-as-pdf"  onclick="onhyperlinkclick(this)">Сохранить как</a></td>
+                        <td class="centered">—</td>
+                        <td class="centered">+</td>
+                        <td>Сохранить файл под другим именем, в другом местоположении или в другом формате с помощью опции</td>
+                    </tr>
+                    <tr>
+                        <td><a href="../UsageInstructions/SavePrintDownload.htm#anchor-print-pdf"  onclick="onhyperlinkclick(this)">Печать</a></td>
+                        <td colspan="2" class="centered">+</td>
+                        <td>Печать файла</td>
+                    </tr>
+                    <tr>
+                        <td>Открыть</td>
+                        <td class="centered">—</td>
+                        <td class="centered">+</td>
+                        <td>Открыть новый документ с помощью окна <strong>Проводника</strong></td>
+                    </tr>
+                    <tr>
+                        <td><a href="../UsageInstructions/ViewDocInfo.htm"  onclick="onhyperlinkclick(this)">Сведения о документе</a></td>
+                        <td colspan="2" class="centered">+</td>
+                        <td>Просмотреть <a href="../UsageInstructions/ViewDocInfo.htm" onclick="onhyperlinkclick(this)">общие сведения</a> о документе</td>
+                    </tr>
+                    <tr>
+                        <td><a href="../UsageInstructions/AdvancedSettings.htm" onclick="onhyperlinkclick(this)">Дополнительные параметры</a></td>
+                        <td colspan="2" class="centered">+</td>
+                        <td>Открыть <a href="../UsageInstructions/AdvancedSettings.htm" onclick="onhyperlinkclick(this)">дополнительные параметры</a> редактора</td>
+                    </tr>
+                    <tr>
+                        <td>Справка</td>
+                        <td colspan="2" class="centered">+</td>
+                        <td>Открыть справку редактора</td>
+                    </tr>
+                    <tr>
+                        <td>Сообщить об ошибке</td>
+                        <td colspan="2" class="centered">+</td>
+                        <td>Сообщить в службу поддержки об ошибке</td>
+                    </tr>
+                    <tr>
+                        <td>Открыть расположение файла</td>
+                        <td colspan="2" class="centered">+</td>
+                        <td>
+                            <p>В <em>онлайн-версии</em> позволяет открыть в новой вкладке браузера папку модуля <strong>Р7-Диск</strong>, в которой сохранен файл.</p>
+                            <p>В <em>десктопной версии</em> позволяет открыть в окне <strong>Проводника</strong> папку, в которой сохранен файл</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Закрыть</td>
+                        <td class="centered">—</td>
+                        <td class="centered">+</td>
+                        <td>Закрыть документ</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </body>
+</html>

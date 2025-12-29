@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Вкладка Вид</title>
+        <meta name="description" content="Знакомство с пользовательским интерфейсом редактора документов - Вкладка Вид">
+        <link rel="stylesheet" href="../editor.css">
+        <script src="../callback.js"></script>
+        <script src="../search/js/page-search.js"></script>
+    </head>
+    <body>
+        <div class="mainpart">
+        <div class="search-field">
+            <input id="search" class="searchBar" placeholder="Поиск" type="text" onkeypress="doSearch(event)">
+        </div>
+            <h1>Вкладка Вид</h1>
+            <p>Вкладка <strong>Вид</strong> позволяет управлять тем, как выглядит ваш документ во время работы над ним.</p>
+            <p>Окно онлайн-редактора:</p>
+            <img src="../images/viewtab_online.png" alt="Окно онлайн-редактора">
+            <p>Окно десктопного редактора:</p>
+            <img src="../images/viewtab_desktop.png" alt="Окно десктопного редактора">
+            <p>На этой вкладке доступны следующие параметры просмотра:</p>
+            <ul>
+                <li>
+                    <p><a href="../UsageInstructions/TableOfContents.htm" onclick="onhyperlinkclick(this)"><strong>Навигация</strong></a> — позволяет отображать заголовки в документе и перемещаться по ним;</p>
+                </li>
+                <li>
+                    <p><img src="../images/scale.png" alt="Масштаб"> <strong>Масштаб</strong> — позволяет увеличивать и уменьшать масштаб документа. Изменять масштаб можно в пределах от 50% до 500%;</p>
+                </li>
+                <li>
+                    <p><img src="../images/fit_to_page.png" alt="По размеру страницы"> <strong>По размеру страницы</strong> — позволяет изменить размер страницы, чтобы на экране отображалась вся страница;</p>
+                </li>
+                <li>
+                    <p><img src="../images/by_width.png" alt="По ширине"> <strong>По ширине</strong> — позволяет изменить размер страницы, чтобы она соответствовала ширине экрана;</p>
+                </li>
+                <li>
+                    <p><img src="../images/interface_theme.png" alt="Тема интерфейса"> <strong>Тема интерфейса</strong> — позволяет изменить тему интерфейса на <strong>Системную</strong>, <strong>Светлую</strong>, <strong>Классическую светлую</strong>, <strong>Темную</strong> или <strong>Контрастную темную</strong>. Также тему интерфейса можно изменить в разделе <em><a href="../UsageInstructions/AdvancedSettings.htm#anchor-theme-pdf" onclick="onhyperlinkclick(this)">Дополнительные параметры → Тема интерфейса</a></em>;</p>
+                </li>
+                <li>
+                    <p><img src="../images/dark_document.png" alt="Темный документ"> Параметр <strong>Темный документ</strong> становится активным, когда включена <strong>Темная</strong> или <strong>Контрастная темная</strong> тема. Нажмите на неё, чтобы сделать рабочую область тёмной;</p>
+                </li>
+                <li>
+                    <p><img src="../images/turn_left.png" alt="Повернуть влево"> <strong>Повернуть влево</strong> (только в <em>десктопной версии</em>) — позволяет повернуть страницу/страницы на 90 градусов против часовой стрелки. Для того чтобы повернуть сразу несколько страниц откройте <img src="../images/sketches_pages.png" alt="Эскизы страниц"> <strong>Эскизы страниц</strong> на левой панели. Выделите эскизы страниц с помощью клавиш <strong>Ctrl</strong> или <strong>Shift</strong> и нажмите кнопку <img src="../images/turn_left.png" alt="Повернуть влево"> <strong>Повернуть влево</strong>;</p>
+                </li>
+                <li>
+                    <p><img src="../images/turn_right.png" alt="Повернуть вправо"> <strong>Повернуть вправо</strong> (только в <em>десктопной версии</em>) — позволяет повернуть страницу/страницы на 90 градусов по часовой стрелке. Для того чтобы повернуть сразу несколько страниц откройте <img src="../images/sketches_pages.png" alt="Эскизы страниц"> <strong>Эскизы страниц</strong> на левой панели. Выделите эскизы страниц с помощью клавиш <strong>Ctrl</strong> или <strong>Shift</strong> и нажмите кнопку <img src="../images/turn_right.png" alt="Повернуть вправо"> <strong>Повернуть вправо</strong>;</p>
+                </li>
+            </ul>
+            <p>Следующие параметры позволяют настроить отображение или скрытие элементов. Отметьте флагом элементы, чтобы сделать их видимыми:</p>
+            <ul>
+                <li><strong>Всегда показывать панель инструментов</strong> — чтобы верхняя панель инструментов всегда отображалась;</li>
+                <li><strong>Левая панель</strong> — всегда отображать левую панель;</li>
+                <li><strong>Строка состояния</strong> — чтобы строка состояния всегда отображалась.</li>
+            </ul>
+        </div>
+    </body>
+</html>

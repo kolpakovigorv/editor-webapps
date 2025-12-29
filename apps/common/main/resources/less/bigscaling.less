@@ -1,0 +1,71 @@
+.pixel-ratio__2_5 {
+    .btn-toolbar,
+        .btn-header,
+        .btn-category,
+        .btn-options
+    {
+        i.icon {
+            &:not(.scaling-off) {
+                display: none;
+            }
+        }
+    }
+
+    .left-panel,
+    .modal-dlg:not(#window-header-footer),
+    .advanced-settings-dlg {
+        :not(.input-row) > .btn-group {
+             &.split,
+             > .btn {
+                 display: flex;
+                 align-items: center;
+            }
+        }
+    }
+
+    .scaling-flex-row {
+        display: flex;
+        align-items: center;
+    }
+}
+
+.btn-toolbar,
+    .btn-header,
+    .btn-category
+{
+    svg.icon:not(.uni-scale):not(.pixel-ratio__2_5 *) {
+        display: none;
+    }
+}
+
+.btn-category {
+    &:not(.active):not(.disabled) {
+        svg.icon {
+            --icon-fill-color: var(--icon-normal);
+        }
+    }
+}
+
+.btn-category,
+.btn-options {
+    &:active,
+    &.active {
+        &:not(.disabled) {
+            svg.icon {
+                --icon-fill-color: var(--custom-icon-pressed);
+                .btn& {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+
+    svg.icon {
+        --icon-fill-color: var(--icon-normal);
+        .btn& {
+            max-width: 100%;
+            max-height: 100%;
+            opacity: 1;
+        }
+    }
+}

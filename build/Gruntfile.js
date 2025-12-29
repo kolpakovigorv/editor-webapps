@@ -1,0 +1,998 @@
+/*
+ * (c) Copyright Ascensio System SIA 2010-2023
+ *
+ * This program is a free software product. You can redistribute it and/or
+ * modify it under the terms of the GNU Affero General Public License (AGPL)
+ * version 3 as published by the Free Software Foundation. In accordance with
+ * Section 7(a) of the GNU AGPL its Section 15 shall be amended to the effect
+ * that Ascensio System SIA expressly excludes the warranty of non-infringement
+ * of any third-party rights.
+ *
+ * This program is distributed WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR  PURPOSE. For
+ * details, see the GNU AGPL at: http://www.gnu.org/licenses/agpl-3.0.html
+ *
+ * You can contact Ascensio System SIA at 20A-6 Ernesta Birznieka-Upish
+ * street, Riga, Latvia, EU, LV-1050.
+ *
+ * The  interactive user interfaces in modified source and object code versions
+ * of the Program must display Appropriate Legal Notices, as required under
+ * Section 5 of the GNU AGPL version 3.
+ *
+ * Pursuant to Section 7(b) of the License you must retain the original Product
+ * logo when distributing the program. Pursuant to Section 7(e) we decline to
+ * grant you any rights under trademark law for use of our trademarks.
+ *
+ * All the Product's GUI elements, including illustrations and icon sets, as
+ * well as technical writing content are licensed under the terms of the
+ * Creative Commons Attribution-ShareAlike 4.0 International. See the License
+ * terms at http://creativecommons.org/licenses/by-sa/4.0/legalcode
+ *
+ */
+module.exports = function(grunt) {
+    var _ = require('lodash'),
+        defaultConfig,
+        packageFile;
+
+    const copyrightHeader = 'AO R7, <%= grunt.template.today("yyyy") %>';
+    var copyright = '/*!\n' +
+                    ' * ' + (process.env['APP_COPYRIGHT'] || copyrightHeader) + '\n' +
+                    ' *\n' +
+                    ' * <%= pkg.homepage %> \n' +
+                    ' *\n' +
+                    ' * Version: <%= pkg.version %> (build:<%= pkg.build %>)\n' +
+                    ' */\n';
+    global.copyright = copyright;
+
+    let iconv_lite, encoding = process.env.SYSTEM_ENCODING;
+    grunt.log.writeln('platform: ' + process.platform.green);
+    if (process.platform == 'win32') {
+        const cmdencoding = require('child_process').execSync('chcp');
+        grunt.log.writeln(cmdencoding);
+        if ( !encoding ) {
+            if ( cmdencoding.includes('866') ) encoding = '1251'; else
+            if ( cmdencoding.includes('437') ) encoding = '1252'; else
+            if ( cmdencoding.includes('65001') ) encoding = 'utf8';
+        }
+
+        if ( !!encoding && !/utf-?8/i.test(encoding) ) {
+            iconv_lite = require('iconv-lite');
+        }
+    }
+
+    let _encode = (string) => {
+        return !!string && !!iconv_lite ? iconv_lite.encode(string,encoding) : string;
+    };
+
+    global.jsreplacements = [
+                {
+                    from: /\{\{SUPPORT_EMAIL\}\}/g,
+                    to: _encode(process.env.SUPPORT_EMAIL) || 'support@r7-office.ru'
+                },{
+                    from: /\{\{SUPPORT_URL\}\}/g,
+                    to: _encode(process.env.SUPPORT_URL) || 'https://support.r7-office.ru'
+                },{
+                    from: /\{\{SALES_EMAIL\}\}/g,
+                    to: _encode(process.env.SALES_EMAIL) || 'sales@r7-office.ru'
+                },{
+                    from: /\{\{PUBLISHER_URL\}\}/g,
+                    to: _encode(process.env.PUBLISHER_URL) || 'https://www.r7-office.ru'
+                },{
+                    from: /\{\{PUBLISHER_PHONE\}\}/,
+                    to: process.env['PUBLISHER_PHONE'] || '+371 633-99867'
+                },{
+                    from: /\{\{PUBLISHER_NAME\}\}/g,
+                    to: _encode(process.env.PUBLISHER_NAME) || 'Ascensio System SIA'
+                },{
+                    from: /\{\{PUBLISHER_ADDRESS\}\}/,
+                    to: _encode(process.env.PUBLISHER_ADDRESS) || '20A-12 Ernesta Birznieka-Upisha street, Riga, Latvia, EU, LV-1050'
+                },{
+                    from: /\{\{API_URL_EDITING_CALLBACK\}\}/,
+                    to: _encode(process.env.API_URL_EDITING_CALLBACK) || 'https://api.r7-office.ru/editors/callback'
+                },{
+                    from: /\{\{COMPANY_NAME\}\}/g,
+                    to: _encode(process.env.COMPANY_NAME) || 'R7-OFFICE'
+                }, {
+                    from: /\{\{APP_TITLE_TEXT\}\}/g,
+                    to: _encode(process.env.APP_TITLE_TEXT) || 'R7-OFFICE'
+                }, {
+                    from: /\{\{HELP_URL\}\}/g,
+                    to: _encode(process.env.HELP_URL) || 'https://helpcenter.r7-office.ru'
+                }, {
+                    from: /\{\{REPORT_ERROR_URL\}\}/g,
+                    to: _encode(process.env.REPORT_ERROR_URL) || 'https://r7-space.ru/feedback'
+                }, {
+                    from: /\{\{HELP_CENTER_WEB_DE\}\}/g,
+                    to: _encode(process.env.HELP_CENTER_WEB_DE) || _encode(process.env.HELP_CENTER_WEB_EDITORS) || 'https://helpcenter.r7-office.ru/userguides/docs-de.aspx'
+                }, {
+                    from: /\{\{HELP_CENTER_WEB_SSE\}\}/g,
+                    to: _encode(process.env.HELP_CENTER_WEB_SSE) || _encode(process.env.HELP_CENTER_WEB_EDITORS) || 'https://helpcenter.r7-office.ru/userguides/docs-se.aspx'
+                }, {
+                    from: /\{\{HELP_CENTER_WEB_PE\}\}/g,
+                    to: _encode(process.env.HELP_CENTER_WEB_PE) || _encode(process.env.HELP_CENTER_WEB_EDITORS) || 'https://helpcenter.r7-office.ru/userguides/docs-pe.aspx'
+                }, {
+                    from: /\{\{DEFAULT_LANG\}\}/g,
+                    to: _encode(process.env.DEFAULT_LANG) || 'en'
+                }, {
+                    from: /\{\{PRODUCT_RELEASE\}\}/g,
+                    to: _encode(process.env.PRODUCT_RELEASE) || 'R7-OFFICE'
+                }];
+
+    var helpreplacements = [
+                {
+                    from: /\{\{COEDITING_DESKTOP\}\}/g,
+                    to: _encode(process.env.COEDITING_DESKTOP) || 'Подключиться к облаку'
+                },{
+                    from: /\{\{PLUGIN_LINK\}\}/g,
+                    to: _encode(process.env.PLUGIN_LINK) || 'https://api.r7-office.ru/plugin/basic'
+                },{
+                    from: /\{\{PLUGIN_LINK_MACROS\}\}/g,
+                    to: _encode(process.env.PLUGIN_LINK_MACROS) || 'https://api.r7-office.ru/plugin/macros'
+                }];
+
+    let path = require('path');
+    let addons = grunt.option('addon') || [];
+    if (!Array.isArray(addons))
+        addons = [addons];
+    let targetMap = { word: 'documenteditor', cell: 'spreadsheeteditor', slide: 'presentationeditor' };
+    let target = targetMap[grunt.option('target')] || '';
+
+    addons.forEach((element,index,self) => self[index] = path.join('../..', element, '/build'));
+    addons = addons.filter(element => grunt.file.isDir(element));
+
+    require('./appforms')(grunt);
+
+    grunt.loadNpmTasks('grunt-contrib-clean');
+    grunt.loadNpmTasks('grunt-contrib-copy');
+    grunt.loadNpmTasks('grunt-contrib-less');
+    grunt.loadNpmTasks('grunt-contrib-requirejs');
+    grunt.loadNpmTasks('grunt-contrib-concat');
+    grunt.loadNpmTasks('grunt-contrib-imagemin');
+    grunt.loadNpmTasks('grunt-contrib-cssmin');
+    grunt.loadNpmTasks('grunt-contrib-htmlmin');
+    grunt.loadNpmTasks('grunt-json-minify');
+    grunt.loadNpmTasks('grunt-text-replace');
+    grunt.loadNpmTasks('grunt-inline');
+    grunt.loadNpmTasks('grunt-svgmin');
+    grunt.loadNpmTasks('grunt-exec');
+    grunt.loadNpmTasks('grunt-terser');
+    grunt.loadNpmTasks('grunt-run');
+    grunt.loadNpmTasks('grunt-babel');
+
+    function doRegisterTask(name, callbackConfig) {
+        return grunt.registerTask(name + '-init', function() {
+            var additionalConfig = {},
+                initConfig = {};
+
+            if (_.isFunction(callbackConfig)) {
+                additionalConfig = callbackConfig.call(this, defaultConfig, packageFile);
+            }
+
+            if (!_.isUndefined(packageFile[name]['clean'])) {
+                initConfig['clean'] = {
+                    options: {
+                        force: true
+                    },
+                    files: packageFile[name]['clean']
+                }
+            }
+
+            if (!_.isUndefined(packageFile[name]['copy'])) {
+                initConfig['copy'] = packageFile[name]['copy'];
+            }
+
+            grunt.initConfig(_.assign(initConfig, additionalConfig || {}));
+        });
+    }
+
+    function doRegisterInitializeAppTask(name, appName, configFile) {
+        function _merge(target, ...sources) {
+            if (!sources.length) return target;
+            const source = sources.shift();
+
+            if (_.isObject(target) && _.isObject(source)) {
+                for (const key in source) {
+                    let targetkey = key;
+
+                    if ( key[0] == '!' ) {
+                        targetkey = key.substring(1);
+
+                        if ( _.isArray(target[targetkey]) || _.isObject(target[targetkey]) )
+                            target[targetkey] = undefined;
+                    }
+
+                    if (_.isObject(source[key]) && target[targetkey]) {
+                        // if (!target[targetkey]) Object.assign(target, { [targetkey]: {} });
+                        // else
+                        if (_.isArray(source[key])) target[targetkey].push(...source[key]);
+                        else _merge(target[targetkey], source[key]);
+                    } else {
+                        Object.assign(target, { [targetkey]: source[key] });
+                    }
+                }
+            }
+
+            return _merge(target, ...sources);
+        }
+
+        return grunt.registerTask('init-build-' + name, 'Initialize build ' + appName, function(){
+            defaultConfig = configFile;
+            packageFile = require('./' + defaultConfig);
+
+            if (packageFile) {
+                grunt.log.ok(appName + ' config loaded successfully'.green);
+
+                addons.forEach(element => {
+                    let _path = path.join(element,configFile);
+                    if (grunt.file.exists(_path)) {
+                        _merge(packageFile, require(_path));
+                        grunt.log.ok('addon '.green + element + ' is merged successfully'.green);
+                    }
+                });
+
+                global.packageFile = packageFile;
+            } else grunt.log.error().writeln('Could not load config file'.red);
+        });
+    }
+
+    grunt.initConfig({
+        mocha: {
+            test: {
+                options: {
+                    reporter: 'Spec'
+                },
+                src: [
+                    '../test/common/index.html'
+                ]
+            }
+        },
+
+        jshint: {
+            options: {
+                curly: true,
+                eqeqeq: true,
+                eqnull: true,
+                browser: true,
+                globals: {
+                    jQuery: true
+                },
+                force: true
+            },
+            common: ['../apps/common/main/lib/**/*.js']
+        }
+    });
+
+    doRegisterTask('sdk');
+    doRegisterTask('api', function(defaultConfig, packageFile){
+        return {
+            pkg: packageFile,
+            replace: {
+                  writeVersion: {
+                      src: ['<%= pkg.api.copy.script.dest %>' +  '/**/*.js'],
+                      overwrite: true,
+                      replacements: [{
+                          from: /\{\{PRODUCT_VERSION\}\}/,
+                          to: packageFile.version
+                      },{
+                          from: /\{\{APP_CUSTOMER_NAME\}\}/g,
+                          to: process.env['APP_CUSTOMER_NAME'] || 'R7-OFFICE'
+                      },{
+                          from: /\/\*\*[\s\S]+\.com\s+\*\//,
+                          to: copyright
+                      }]
+                  }
+            }
+        }
+    });
+    doRegisterTask('apps-common', (defaultConfig, packageFile) => {
+        return {
+            imagemin: {
+                options: {
+                    optimizationLevel: 3
+                },
+                dynamic: {
+                    files: packageFile['apps-common']['imagemin']['images-common']
+                }
+            },
+            svgmin: {
+                options: {
+                    plugins: [{
+                        cleanupIDs: false
+                    },
+                    {
+                        convertPathData: {
+                            floatPrecision: 4
+                        }
+                    }]
+                },
+                dist: {
+                    files: packageFile['apps-common'].svgicons.common
+                }
+            },
+        }
+    });
+    doRegisterTask('socketio');
+    doRegisterTask('xregexp');
+    doRegisterTask('megapixel');
+    doRegisterTask('jquery');
+    doRegisterTask('underscore');
+    doRegisterTask('zeroclipboard');
+    doRegisterTask('bootstrap');
+    doRegisterTask('iscroll');
+    doRegisterTask('fetch');
+    doRegisterTask('es6-promise');
+    doRegisterTask('common-embed');
+    doRegisterTask('requirejs', function(defaultConfig, packageFile) {
+        return {
+            terser: {
+                options: {
+                    format: {
+                        preamble: '/** vim: et:ts=4:sw=4:sts=4\n' +
+                            ' * @license RequireJS 2.1.2 Copyright (c) 2010-2012, The Dojo Foundation All Rights Reserved.\n' +
+                            ' * Available via the MIT or new BSD license.\n' +
+                            ' * see: http://github.com/jrburke/requirejs for details\n' +
+                            ' */\n',
+                    },
+                },
+                build: {
+                    src:  packageFile['requirejs']['min']['src'],
+                    dest: packageFile['requirejs']['min']['dest']
+                }
+            }
+        }
+    });
+
+    grunt.registerTask('prebuild-icons-sprite', function() {
+        grunt.initConfig({
+            run: {
+                "documenteditor-toolbar-svg": {
+                    options: {
+                        wait: true,
+                        cwd: "../",
+                        quiet: false,
+                        failOnError: true,
+                    },
+                    args: [
+                        './tools/buildSvgSprites.js',
+                        "documenteditor"
+                    ]
+                },
+                "spreadsheeteditor-toolbar-svg": {
+                    options: {
+                        wait: true,
+                        cwd: "../",
+                        quiet: false,
+                        failOnError: true,
+                    },
+                    args: [
+                        './tools/buildSvgSprites.js',
+                        "spreadsheeteditor"
+                    ]
+                },
+                "presentationeditor-toolbar-svg": {
+                    options: {
+                        wait: true,
+                        cwd: "../",
+                        quiet: false,
+                        failOnError: true,
+                    },
+                    args: [
+                        './tools/buildSvgSprites.js',
+                        "presentationeditor"
+                    ]
+                },
+            }
+        });
+
+        grunt.task.run("run:documenteditor-toolbar-svg");
+        grunt.task.run("run:spreadsheeteditor-toolbar-svg");
+        grunt.task.run("run:presentationeditor-toolbar-svg");
+    });
+
+    grunt.registerTask('main-app-init', function() {
+        // R7 [
+        var requireJsOptions = packageFile.main.js.requirejs.options;
+        if (grunt.option('r7-source-sdk')) {
+            requireJsOptions.name = requireJsOptions.name.replace('app.js', 'app_dev.js');
+        }
+        // R7 ]
+
+        grunt.initConfig({
+            pkg: packageFile,
+
+            clean: {
+                options: {
+                    force: true
+                },
+                prebuild: {
+                    src: packageFile.main.clean.prebuild
+                },
+                postbuild: {
+                    src: [...packageFile.main.clean.postbuild]
+                }
+            },
+
+            less: {
+                production: {
+                    options: {
+                        compress: true,
+                        ieCompat: false,
+                        modifyVars: packageFile['main']['less']['vars'],
+                        plugins: [
+                            new (require('less-plugin-clean-css'))()
+                        ]
+                    },
+                    files: {
+                        "<%= pkg.main.less.files.dest %>": packageFile['main']['less']['files']['src']
+                    }
+                }
+            },
+
+            requirejs: {
+                options: {
+                    optimize: "none",
+                },
+                compile: {
+                    options: requireJsOptions
+                }
+            },
+
+            replace: {
+                writeVersion: {
+                    src: ['<%= pkg.main.js.requirejs.options.out %>'],
+                    overwrite: true,
+                    replacements: [{
+                        from: /\{\{PRODUCT_VERSION\}\}/g,
+                        to: `${packageFile.version}.${packageFile.build}`
+                    }, ...global.jsreplacements]
+                },
+                prepareHelp: {
+                    src: ['<%= pkg.main.copy.help[0].dest %>/ru/**/*.htm*'],
+                    overwrite: true,
+                    replacements: [...helpreplacements]
+                }
+            },
+
+            concat: {
+                options: {
+                    stripBanners: true,
+                    banner: copyright
+                },
+                dist: {
+                    src: [packageFile['main']['js']['requirejs']['options']['out']],
+                    dest: packageFile['main']['js']['requirejs']['options']['out']
+                }
+            },
+
+            imagemin: {
+                options: {
+                    optimizationLevel: 3
+                },
+                dynamic: {
+                    files: []
+                        .concat(packageFile['main']['imagemin']['images-app'])
+                        // .concat(packageFile['main']['imagemin']['images-common'])    skip copy images from common to editor in 7.2
+                }
+            },
+
+            'json-minify': {
+                build: {
+                    files: packageFile['main']['jsonmin']['files']
+                }
+            },
+
+            copy: {
+                localization: {
+                    files: packageFile['main']['copy']['localization']
+                },
+                help: {
+                    files: packageFile['main']['copy']['help']
+                },
+                indexhtml: {
+                    files: packageFile['main']['copy']['indexhtml']
+                },
+                svgicons: {
+                    files: packageFile['main']['copy']['svgicons']
+                }
+            },
+
+            inline: {
+                dist: {
+                    src: '<%= pkg.main.copy.indexhtml[0].dest %>/*.html'
+                }
+            },
+
+            svgmin: {
+                options: {
+                    plugins: [{
+                        cleanupIDs: false
+                    },
+                    {
+                        convertPathData: {
+                            floatPrecision: 4
+                        }
+                    }]
+                },
+                dist: {
+                    files: packageFile.main.svgicons.common
+                }
+            },
+
+            terser: {
+                options: {
+                    format: {
+                        comments: false,
+                        preamble: "/* minified by terser */",
+                    },
+                },
+                build: {
+                    src: [packageFile['main']['js']['requirejs']['options']['out']],
+                    dest: packageFile['main']['js']['requirejs']['options']['out']
+                },
+            },
+
+            babel: {
+                options: {
+                    presets: [['@babel/preset-env']],
+                    plugins: [
+                        ["@babel/plugin-transform-modules-commonjs", {
+                            "allowTopLevelThis": true
+                        }]
+                    ]
+                },
+                dist: {
+                    files: {
+                        [packageFile['main']['js']['requirejs']['options']['out']]: packageFile['main']['js']['requirejs']['options']['out']
+                    }
+                }
+            }
+        });
+    });
+
+    grunt.registerTask('deploy-reporter', function(){
+        grunt.initConfig({
+            pkg: packageFile,
+            terser: {
+                options: {
+                    format: {
+                        comments: false,
+                        preamble: copyright,
+                    },
+                },
+                reporter: {
+                    src: packageFile.main.reporter.uglify.src,
+                    dest: packageFile.main.reporter.uglify.dest
+                },
+            },
+            copy: packageFile.main.reporter.copy
+        });
+
+        grunt.task.run(['terser', 'copy']);
+    });
+
+    grunt.registerTask('mobile-app-init', function() {
+        grunt.initConfig({
+            pkg: packageFile,
+
+            clean: {
+                options: {
+                    force: true
+                },
+                'deploy': packageFile['mobile']['clean']['deploy'],
+                'template-backup': packageFile.mobile.copy['template-backup'][0].dest
+            },
+
+
+            concat: {
+                options: {
+                    stripBanners: true,
+                    banner: copyright
+                },
+                dist: {
+                    src: packageFile.mobile.js.dest,
+                    dest: packageFile.mobile.js.dest
+                }
+            },
+
+            cssmin: {
+                // options: {level: { 1: { roundingPrecision: 'all=3' }}}, // to round fw7 numbers in styles. need clean-css 4.0
+                target: {
+                    files: {
+                        "<%= pkg.mobile.css.ios.dist %>" : packageFile['mobile']['css']['ios']['src'],
+                        "<%= pkg.mobile.css.material.dist %>" : packageFile['mobile']['css']['material']['src']
+                    }
+                }
+            },
+
+            htmlmin: {
+                dist: {
+                    options: {
+                        removeComments: true,
+                        collapseWhitespace: true
+                    },
+                    files: packageFile['mobile']['htmlmin']['templates']
+                }
+            },
+
+            'json-minify': {
+                build: {
+                    files: packageFile['mobile']['jsonmin']['files']
+                }
+            },
+
+            copy: {
+                'template-backup': {
+                    files: packageFile['mobile']['copy']['template-backup']
+                },
+                'template-restore': {
+                    files: packageFile['mobile']['copy']['template-restore']
+                },
+                'localization': {
+                    files: packageFile['mobile']['copy']['localization']
+                },
+                'index-page': {
+                    files: packageFile['mobile']['copy']['index-page']
+                },
+                'images-app': {
+                    files:[]
+                        .concat(packageFile['mobile']['copy']['images-app'])
+                        .concat(packageFile['mobile']['copy']['images-common'])
+                },
+                'webpack-dist': {
+                    files: packageFile.mobile.copy['assets']
+                },
+            },
+
+            // replace: {
+                // writeVersion: {
+                //     src: ['<%= pkg.mobile.js.requirejs.options.out %>'],
+                //     overwrite: true,
+                //     replacements: [{
+                //         from: /\{\{PRODUCT_VERSION\}\}/,
+                //         to: packageFile.version
+                //     }]
+                // },
+                // fixResourceUrl: {
+                //     src: ['<%= pkg.mobile.js.requirejs.options.out %>',
+                //             '<%= pkg.mobile.css.ios.dist %>',
+                //             '<%= pkg.mobile.css.material.dist %>'],
+                //     overwrite: true,
+                //     replacements: [{
+                //         from: /(?:\.{2}\/){4}common\/mobile\/resources\/img/g,
+                //         to: '../img'
+                //     },{
+                //         from: /(?:\.{2}\/){2}common\/mobile/g,
+                //         to: '../mobile'
+                //     }]
+                // }
+            // },
+
+
+            exec: {
+                webpack_app_build: {
+                    options: {
+                        cwd: '../vendor/framework7-react',
+                        env: {...process.env, ...{addon: grunt.option('addon')}},
+                    },
+                    cmd: function() {
+                        const editor = packageFile.name == 'presentationeditor' ? 'slide' :
+                                        packageFile.name == 'spreadsheeteditor' ? 'cell' : 'word';
+                        return `npm run deploy-${editor}`;
+
+                        // const addon_path = `${packageFile.mobile.js.reactjs && !!packageFile.mobile.js.reactjs.features ? `ADDON_ENV=${packageFile.mobile.js.reactjs.features}` : ''}`;
+                        // return `npx cross-env TARGET_EDITOR=${editor} NODE_ENV=production ${addon_path} node ./build/build.js`;
+                    },
+                },
+                webpack_install: {
+                    options: {
+                        cwd: '../vendor/framework7-react',
+                    },
+                    cmd: 'npm i --production=false', // без production=false, не будет установлен cross-env и сборка мобильной версии не пройдёт
+                },
+            }
+        });
+
+        // var replace = grunt.config.get('replace');
+        // replace.writeVersion.replacements.push(...jsreplacements);
+        // grunt.config.set('replace', replace);
+    });
+
+    grunt.registerTask('embed-app-init', function() {
+        grunt.initConfig({
+            pkg: packageFile,
+
+            clean: {
+                options: {
+                    force: true
+                },
+                postbuild: packageFile['embed']['clean']['postbuild'],
+                prebuild: packageFile['embed']['clean']['prebuild']
+            },
+
+            terser: {
+                options: {
+                    format: {
+                        comments: false,
+                        preamble: copyright,
+                    },
+                },
+                build: {
+                    src: packageFile['embed']['js']['src'],
+                    dest: packageFile['embed']['js']['dist']
+                }
+            },
+
+            less: {
+                production: {
+                    options: {
+                        compress: true,
+                        ieCompat: false,
+                        modifyVars: {
+                            variablePathPostfix: ".less",
+                            ['embed-image-path']: "../../../../common/embed/resources/img"
+                        }
+                    },
+                    files: {
+                        "<%= pkg.embed.less.files.dist %>": packageFile['embed']['less']['files']['src']
+                    }
+                }
+            },
+
+            copy: {
+                localization: {
+                    files: packageFile['embed']['copy']['localization']
+                },
+                'index-page': {
+                    files: packageFile['embed']['copy']['index-page']
+                },
+                'images-app': {
+                    files: packageFile['embed']['copy']['images-app']
+                }
+            }
+        });
+    });
+
+    grunt.registerTask('test-app-init', function() {
+        grunt.initConfig({
+            pkg: packageFile,
+
+            clean: {
+                options: {
+                    force: true
+                },
+                prebuild: packageFile['test']['clean']['prebuild']
+            },
+
+            terser: {
+                options: {
+                    format: {
+                        comments: false,
+                        preamble: copyright,
+                    },
+                },
+                build: {
+                    src: packageFile['test']['js']['src'],
+                    dest: packageFile['test']['js']['dist']
+                }
+            },
+
+            less: {
+                production: {
+                    options: {
+                        compress: true,
+                        ieCompat: false,
+                        modifyVars: {
+                            variablePathPostfix: ".less"
+                        }
+                    },
+                    files: {
+                        "<%= pkg.test.less.files.dist %>": packageFile['test']['less']['files']['src']
+                    },
+                    modifyVars: {
+                        "variablePathPostfix": ".less"
+                    }
+                }
+            },
+
+            copy: {
+                'index-page': {
+                    files: packageFile['test']['copy']['index-page']
+                }
+            }
+        });
+    });
+    // R7 [
+    grunt.registerTask('develop', function(editorType) {
+        try {
+            if (!editorType) {
+                throw new Error('Editor type did not set for "develop" task');
+            }
+
+            var getDevScripts = function (editor) {
+
+                var allJs = '`<script type="text/javascript" src="../../${item}"><' + '\\' + '\/script>`';
+
+                var scripts = `<script type="text/javascript" src="../../../vendor/xregexp/xregexp-all-min.js"></script>
+                <script type="text/javascript" src="../../../../../../sdkjs/develop/sdkjs/${editor}/scripts.js"></script>
+                <script>var dev = true;</script>
+                <script>
+                    window.sdk_scripts.forEach(function (item) {
+                      document.write(${allJs});
+                    });
+                </script>`;
+
+                var jq = '<script type="text/javascript" src="../../../vendor/jquery/jquery.min.js"></script>';
+
+                return editor === 'cell' ? jq + scripts : scripts;
+            };
+
+            // Initialize params
+            var editor = editorType === 'slide' ? 'presentationeditor' : editorType === 'cell' ? 'spreadsheeteditor' : 'documenteditor';
+            var requireEditorPaths = `<!-- R7DevHead -->${getDevScripts(editorType)}`;
+            var builtFilesPath = `../deploy/web-apps/apps/${editor}/main/`;
+            var builtIndexHtmlFilePath = `${builtFilesPath}index.html`;
+
+            grunt.log.writeln(`Editor: "${editorType} [${editor}]"`);
+
+            // Handling index.html
+            var builtIndexHtmlText = grunt.file.read(builtIndexHtmlFilePath);
+            var isIndexHtmlIncludesDevScripts = builtIndexHtmlText.includes('<!-- R7DevHead --><script');
+            grunt.log.writeln(`index.html includes dev scripts: "${isIndexHtmlIncludesDevScripts}"`);
+            if (!isIndexHtmlIncludesDevScripts) {
+                // Add sdkjs scripts to index.html
+                var indexHtmlWithDevScriptsText = builtIndexHtmlText.replace('<!-- R7DevHead -->', requireEditorPaths);
+                grunt.file.write(builtIndexHtmlFilePath, indexHtmlWithDevScriptsText);
+                grunt.log.writeln('index.html CHANGED');
+            }
+
+            grunt.log.writeln(`${editor} develop task completed!`);
+        } catch (error) {
+            grunt.log.error().writeln(error.message);
+        }
+    });
+    grunt.registerTask('develop-copy', function() {
+        grunt.initConfig({
+            copy: {
+                'dev-copy': {
+                    files: {
+                        expand: true,
+                        dest: '../../Editors/editors',
+                        cwd: '../deploy/web-apps/',
+                        src: '**/*'
+                    }
+                }
+            }
+        });
+        grunt.log.writeln('Complete!');
+    });
+    // R7 ]
+    grunt.registerTask('increment-build', function() {
+        var pkg = grunt.file.readJSON(defaultConfig);
+        pkg.build = parseInt(pkg.build) + 1;
+        packageFile.homepage = (process.env['PUBLISHER_URL'] || pkg.homepage);
+        packageFile.version = (process.env['PRODUCT_VERSION'] || pkg.version);
+        packageFile.build = (process.env['BUILD_NUMBER'] || pkg.build);
+        grunt.file.write(defaultConfig, JSON.stringify(pkg, null, 4));
+    });
+
+    //quick workaround for build desktop version
+    var copyTask = grunt.option('desktop') ? "copy" : "copy:script";
+    grunt.registerTask('deploy-api',                    ['api-init', 'clean', copyTask, 'replace:writeVersion']);
+    grunt.registerTask('deploy-apps-common',            ['apps-common-init', 'clean', 'copy', 'imagemin', 'svgmin']);
+    grunt.registerTask('deploy-sdk',                    ['sdk-init', 'clean', copyTask]);
+
+    grunt.registerTask('deploy-socketio',               ['socketio-init', 'clean', 'copy']);
+    grunt.registerTask('deploy-xregexp',                ['xregexp-init', 'clean', 'copy']);
+    grunt.registerTask('deploy-megapixel',              ['megapixel-init', 'clean', 'copy']);
+    grunt.registerTask('deploy-jquery',                 ['jquery-init', 'clean', 'copy']);
+    grunt.registerTask('deploy-underscore',             ['underscore-init', 'clean', 'copy']);
+    grunt.registerTask('deploy-iscroll',                ['iscroll-init', 'clean', 'copy']);
+    grunt.registerTask('deploy-fetch',                  ['fetch-init', 'clean', 'copy']);
+    grunt.registerTask('deploy-bootstrap',              ['bootstrap-init', 'clean', 'copy']);
+    grunt.registerTask('deploy-requirejs',              ['requirejs-init', 'clean', 'terser']);
+    grunt.registerTask('deploy-es6-promise',            ['es6-promise-init', 'clean', 'copy']);
+    grunt.registerTask('deploy-common-embed',           ['common-embed-init', 'clean', 'copy']);
+
+    // R7 [
+    // grunt.registerTask('deploy-app-main',               ['prebuild-icons-sprite', 'main-app-init', 'clean:prebuild', 'imagemin', 'less',
+    //                                                         'requirejs'/* , 'terser' */, 'concat', 'copy', 'svgmin', 'inline', 'json-minify',
+    //                                                         'replace:writeVersion', 'replace:prepareHelp', 'clean:postbuild']);
+    // R7 ]
+
+    // R7 [
+    let deployAppMainTasks = [
+        "prebuild-icons-sprite",
+        "main-app-init",
+        "clean:prebuild",
+        "imagemin",
+        "less",
+        "requirejs",
+        "babel",
+        "terser",
+        "concat",
+        "copy",
+        "svgmin",
+        "inline",
+        "json-minify",
+        "replace:writeVersion",
+        "replace:prepareHelp",
+        "clean:postbuild",
+    ];
+
+    if (grunt.option('r7-readable')) {
+        const prodTasks = new Set(['terser', 'imagemin', 'svgmin', 'babel']);
+
+        deployAppMainTasks = deployAppMainTasks.filter(
+            (task) => !prodTasks.has(task)
+        );
+    }
+
+    grunt.registerTask('deploy-app-main', deployAppMainTasks);
+    // R7 ]
+
+    grunt.registerTask('deploy-app-mobile',             ['mobile-app-init', 'clean:deploy', /*'cssmin',*/ /*'copy:template-backup',*/
+                                                            'htmlmin', /*'requirejs',*/ 'exec:webpack_install', 'exec:webpack_app_build', /*'copy:template-restore',*/
+                                                            /*'clean:template-backup',*/ 'copy:localization', 'copy:index-page',
+                                                            'copy:images-app', 'copy:webpack-dist', 'concat', 'json-minify'/*,*/
+                                                            /*'replace:writeVersion', 'replace:fixResourceUrl'*/]);
+
+    grunt.registerTask('deploy-app-embed',              ['embed-app-init', 'clean:prebuild', 'terser', 'less', 'copy', 'clean:postbuild']);
+    grunt.registerTask('deploy-app-test',               ['test-app-init', 'clean:prebuild', 'terser', 'less', 'copy']);
+
+    doRegisterInitializeAppTask('common',               'Common',               'common.json');
+    doRegisterInitializeAppTask('documenteditor',       'DocumentEditor',       'documenteditor.json');
+    doRegisterInitializeAppTask('spreadsheeteditor',    'SpreadsheetEditor',    'spreadsheeteditor.json');
+    doRegisterInitializeAppTask('presentationeditor',   'PresentationEditor',   'presentationeditor.json');
+
+    doRegisterInitializeAppTask('testdocumenteditor',    'TestDocumentEditor',           'testdocumenteditor.json');
+    doRegisterInitializeAppTask('testpresentationeditor', 'TestPresentationEditor',      'testpresentationeditor.json');
+    doRegisterInitializeAppTask('testspreadsheeteditor',  'TestSpreadsheetEditor',       'testspreadsheeteditor.json');
+
+    grunt.registerTask('deploy-app', 'Deploy application.', function(){
+        if (packageFile) {
+            if (packageFile['tasks']['deploy'])
+                grunt.task.run(packageFile['tasks']['deploy']);
+            else
+                grunt.log.error().writeln('Not found "deploy" task in configure'.red);
+        } else {
+            grunt.log.error().writeln('Is not load configure file.'.red);
+        }
+    });
+
+    grunt.registerTask('deploy-common-component',             ['init-build-common', 'deploy-app']);
+    grunt.registerTask('deploy-documenteditor-component',     ['init-build-documenteditor', 'deploy-app']);
+    grunt.registerTask('deploy-spreadsheeteditor-component',  ['init-build-spreadsheeteditor', 'deploy-app']);
+    grunt.registerTask('deploy-presentationeditor-component', ['init-build-presentationeditor', 'deploy-app']);
+    // This task is called from the Makefile, don't delete it.
+    grunt.registerTask('deploy-documents-component',          ['deploy-common-component']);
+
+    grunt.registerTask('deploy-documenteditor',     ['deploy-common-component', 'deploy-documenteditor-component']);
+    grunt.registerTask('deploy-spreadsheeteditor',  ['deploy-common-component', 'deploy-spreadsheeteditor-component']);
+    grunt.registerTask('deploy-presentationeditor', ['deploy-common-component', 'deploy-presentationeditor-component']);
+
+    grunt.registerTask('deploy-testdocumenteditor', ['init-build-testdocumenteditor', 'deploy-app']);
+    grunt.registerTask('deploy-testpresentationeditor', ['init-build-testpresentationeditor', 'deploy-app']);
+    grunt.registerTask('deploy-testspreadsheeteditor', ['init-build-testspreadsheeteditor', 'deploy-app']);
+
+    grunt.registerTask('default', ['deploy-common-component',
+                                   'deploy-documenteditor-component',
+                                   'deploy-spreadsheeteditor-component',
+                                   'deploy-presentationeditor-component']);
+    // R7 [
+    // grunt.registerTask('default', ['deploy-common-component',
+                                //    'deploy-documenteditor-component',
+                                //    'deploy-spreadsheeteditor-component',
+                                //    'deploy-presentationeditor-component']);
+    // R7 ]
+
+    // R7 [
+    var targets = ['deploy-documenteditor-component', 'deploy-spreadsheeteditor-component', 'deploy-presentationeditor-component'].filter((d) => d.includes(target));
+    var defaultTasks = ['deploy-common-component'].concat(targets);
+    if (grunt.option('r7-source-sdk')) {
+        defaultTasks.push('develop:word');
+        defaultTasks.push('develop:cell');
+        defaultTasks.push('develop:slide');
+    }
+    grunt.registerTask('default', defaultTasks);
+    // R7 ]
+};
