@@ -3856,7 +3856,9 @@ define([
                         newgroup = true;
                     });
                 }
-                var checkValue = specialPasteShowOptions.specialPasteProps.property;// || 0; //me.specialPasteValue ? me.specialPasteValue.asc_getProps() : undefined;
+                /** @type {number | undefined} */
+                const checkValue = specialPasteShowOptions.specialPasteProps?.property;
+
                 var toCheck = menu.items.find(function (item) {
                     // dividers within the menu are uncheckable
                     return item.options.checkable && item.value === checkValue;
