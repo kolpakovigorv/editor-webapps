@@ -434,24 +434,52 @@ define([
                             hasSubItems: false
                         }));
 
-                        for (var i=0; i<count; i++) {
-                            var anchor = anchors[i],
-                                level = anchors[i].asc_GetHeadingLevel()+1,
-                                hasParent = true;
-                            if (anchor.asc_GetType()== Asc.c_oAscHyperlinkAnchor.Heading){
-                                if (level>prev_level)
+                        const currentLevels = {};
+                        for (let i= 0; i < count; i++) {
+                            // Ранее определяли уровень используя anchors[i].asc_GetHeadingLevel()+1
+                            // проблема заключается в том, что данный уровень берется из OutlineLvl - он дефолтно
+                            // задается через стили заголовка(например 3) и если нет родителей(например удалили) в иерархии выше
+                            // то отступ сильно большой в табе "Место в документе"
+                            // поэтому требуется пересчет уровня на основе выше стоящих элементов
+
+                            let hasParent = true;
+                            const currentAnchor = anchors[i];
+                            const precedingAnchors = anchors.slice(0, i + 1);
+
+                            const nearestParentAnchor = precedingAnchors
+                                .filter(candidate => candidate.Lvl < currentAnchor.Lvl)
+                                .reduce((nearest, candidate) => {
+                                    if (!nearest) {
+                                        return candidate;
+                                    }
+                                    return candidate.Lvl > nearest.Lvl ? candidate : nearest;
+                                }, null);
+
+                            const parentParagraphIndex = nearestParentAnchor?.Paragraph?.GetIndex();
+                            const resolvedParentLevel = nearestParentAnchor
+                                ? (currentLevels[parentParagraphIndex] ?? nearestParentAnchor.Lvl + 1)
+                                : 0;
+                            
+                            const level = resolvedParentLevel + 1;
+                            currentLevels[i] = level;
+                            
+                            if (currentAnchor.asc_GetType() === Asc.c_oAscHyperlinkAnchor.Heading) {
+                                if (level > prev_level) {
                                     arr[arr.length-1].set('hasSubItems', true);
-                                if (level<=header_level) {
+                                }
+                                
+                                if (level <= header_level) {
                                     header_level = level;
                                     hasParent = false;
                                 }
+                                
                                 arr.push(new Common.UI.TreeViewModel({
-                                    name : anchor.asc_GetHeadingText(),
+                                    name : currentAnchor.asc_GetHeadingText(),
                                     level: level,
                                     index: i+2,
                                     hasParent: hasParent,
                                     type: Asc.c_oAscHyperlinkAnchor.Heading,
-                                    headingParagraph: anchor.asc_GetHeadingParagraph()
+                                    headingParagraph: currentAnchor.asc_GetHeadingParagraph()
                                 }));
                                 prev_level = level;
                             }
