@@ -591,6 +591,15 @@ define([
                 // API метод для выделения ячеек в выбранной области по их типу
                 this.api.asc_selectAreasByTypeCells("empty");
                 
+                const { targetCells, selectedRangeRowsCount, selectedRangeColsCount } = this.api.wb.model.aWorksheets?.[0]?.selectionRange || {};
+                if (!targetCells?.length) return;
+                                
+                const selectedRangeCellsCount = selectedRangeRowsCount * selectedRangeColsCount;
+                Common.UI[targetCells.length === selectedRangeCellsCount ? 'info' : 'warning']({
+                    title: this.selectEmptyCellsTitle,
+                    msg: `- ${Common.Utils.String.format(this.selectEmptyCellsSelected, targetCells.length)}<br />- ${Common.Utils.String.format(this.selectEmptyCellsChosenToSelect, selectedRangeCellsCount)}`,
+                    buttons: ['ok']                    
+                });
             } catch (error) {
                 console.log('Ошибка при обработке выделения пустых ячеек:', error);
             }
@@ -655,7 +664,10 @@ define([
         textNoTextFound: 'The data you have been searching for could not be found. Please adjust your search options.',
         textReplaceSuccess: 'Search has been done. {0} occurrences have been replaced',
         textReplaceSkipped: 'The replacement has been made. {0} occurrences were skipped.',
-        textInvalidRange: 'ERROR! Invalid cells range'
+        textInvalidRange: 'ERROR! Invalid cells range',
+        selectEmptyCellsTitle: 'Selection completed',
+        selectEmptyCellsSelected: 'Empty cells selected: {0}',
+        selectEmptyCellsChosenToSelect: 'Cells were chosen to select empty cells: {0}'
 
     }, SSE.Controllers.Search || {}));
 });
