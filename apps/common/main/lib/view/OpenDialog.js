@@ -346,6 +346,10 @@ define([
             ) {
                 this.disableAutoFormatCheckbox.setValue(storageSettings.notConvertString);
             }
+
+            if (this.preview) {
+                this.updatePreview();
+            }
         },
         
         /** Сохраняем настройки окна в LocalStorage */
