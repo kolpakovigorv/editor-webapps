@@ -257,6 +257,9 @@ define([
                 } else {
                     this.initCodePages();
                     if (this.preview) {
+                        // При рендере компонента для заполнения поля "this.preview" важно синхронизироваться
+                        // с постоянным хранилищем настроек редактора (разделитель данных CSV и др.).
+                        this.applyStorageSettings();
                         (this.previewData) ? this.previewCallback(this.previewData) : this.updatePreview();
                     }
                 }

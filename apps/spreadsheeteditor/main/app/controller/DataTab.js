@@ -292,7 +292,7 @@ define([
             }
 
             me.api.asc_registerCallback('asc_onRowOverload', asc_onRowOverloadCallback);
-
+            
             (new Common.Views.OpenDialog({
                 storeSettingsKey: Common.define.localStorageKeys.importFileDialogSettings,
                 title: me.txtImportWizard,
