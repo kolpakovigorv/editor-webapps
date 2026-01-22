@@ -416,7 +416,7 @@ define([
                             extCls: 'no-arrow',
                             placement: 'bottom',
                             target: $('.toolbar'),
-                            text: get_locked_message(locktype),
+                            text: _.escape(get_locked_message(locktype)),
                             // R7 showLink: true,
                             showLink: locktype === Asc.c_oAscLocalRestrictionType.ReadOnly, // R7
                         })).on({
