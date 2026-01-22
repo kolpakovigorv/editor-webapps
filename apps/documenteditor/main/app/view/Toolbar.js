@@ -2915,7 +2915,7 @@ define([
                         template: itemTemplate,
                         cls: 'color-schemas-menu',
                         colors: schemecolors,
-                        caption: (index < 22) ? (me.SchemeNames[index] || name) : name,
+                        caption: _.escape((index < 22) ? (me.SchemeNames[index] || name) : name),
                         value: index,
                         checkable: true,
                         toggleGroup: 'menuSchema'
