@@ -1,6 +1,12 @@
 {
     "compilerOptions": {
-        "baseUrl": "./apps"
+        "baseUrl": "apps"
     },
-    "include": ["./apps/**/*"]
+    "include": ["apps/**/*"],
+    "exclude": [
+        "apps/common/main/resources",
+        "apps/documenteditor/main/resources",
+        "apps/presentationeditor/main/resources",
+        "apps/spreadsheeteditor/main/resources"
+    ]
 }
