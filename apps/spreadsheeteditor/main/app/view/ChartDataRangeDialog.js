@@ -197,7 +197,7 @@ define([
                 if (this.props.series) {
                     var series = this.props.series;
                     this.inputRange1.setValue(series.asc_getName());
-                    this.lblRange1.html((this.inputRange1.getValue()!=='') ? ('= ' + (series.asc_getNameVal() || '')) : this.txtChoose);
+                    this.lblRange1.text((this.inputRange1.getValue()!=='') ? ('= ' + (series.asc_getNameVal() || '')) : this.txtChoose);
                     if (this.props.isScatter) {
                         var arr = series.asc_getXValuesArr();
                         this.inputRange2.setValue(series.asc_getXValues());
@@ -215,7 +215,7 @@ define([
             } else {
                 var arr = this.props.values;
                 this.inputRange1.setValue(this.props.category || '');
-                this.lblRange1.html((this.inputRange1.getValue()!=='') ? ('= ' + (arr ? arr.join('; ') : '')) : this.txtChoose);
+                this.lblRange1.text((this.inputRange1.getValue()!=='') ? ('= ' + (arr ? arr.join('; ') : '')) : this.txtChoose);
             }
         },
 
@@ -320,7 +320,7 @@ define([
                 switch (type) {
                     case 1:
                         series.asc_setName(value);
-                        this.lblRange1.html((this.inputRange1.getValue()!=='') ? ('= ' + (series.asc_getNameVal() || '')) : this.txtChoose);
+                        this.lblRange1.text((this.inputRange1.getValue()!=='') ? ('= ' + (series.asc_getNameVal() || '')) : this.txtChoose);
                         break;
                     case 2:
                         if (this.isScatter) {
@@ -342,7 +342,7 @@ define([
             } else {
                 this.chartSettings.setCatFormula(value);
                 var arr = this.chartSettings.getCatValues();
-                this.lblRange1.html((this.inputRange1.getValue()!=='') ? ('= ' + (arr ? arr.join('; ') : '')) : this.txtChoose);
+                this.lblRange1.text((this.inputRange1.getValue()!=='') ? ('= ' + (arr ? arr.join('; ') : '')) : this.txtChoose);
             }
         },
 
