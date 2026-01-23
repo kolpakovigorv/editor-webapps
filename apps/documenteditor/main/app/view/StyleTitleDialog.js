@@ -121,8 +121,8 @@ define([
         },
 
         getTitle: function () {
-            var me = this;
-            return me.inputTitle.getValue().trim();
+            const value = this.inputTitle.getValue().trim();
+            return Common.Utils.String.htmlEncode(value);
         },
 
         getNextStyle: function () {
