@@ -1387,23 +1387,23 @@ define([
             },
 
             onBtnClick: function(event) {
-                // R7 [
-                if (this.R7CurrentListType === 'R7Files') {
-                    if (this.options.R7CopyOrMoveSheet) {
-                        this.options.R7CopyOrMoveSheet.call(this,
-                            event.currentTarget.attributes['result'].value, this.filesNames.getSelectedRec());
-                    }
-                } else {
-                // R7 ]
-                var active = this.listNames.getSelectedRec();
+                const state = event.currentTarget.attributes['result'].value;
+                
+                if (state === 'ok') {
+                    if (this.R7CurrentListType === 'R7Files') {
+                        if (this.options.R7CopyOrMoveSheet) {
+                            this.options.R7CopyOrMoveSheet.call(this,
+                                event.currentTarget.attributes['result'].value, this.filesNames.getSelectedRec());
+                        }
+                    } else {
+                        const active = this.listNames.getSelectedRec();
 
-                if (this.options.handler) {
-                    this.options.handler.call(this,
-                        event.currentTarget.attributes['result'].value, active.get('inindex'));
+                        if (this.options.handler) {
+                            this.options.handler.call(this,
+                                event.currentTarget.attributes['result'].value, active.get('inindex'));
+                        }
+                    }
                 }
-                // R7 [
-                }
-                // R7 ]
 
                 this.close();
             },
