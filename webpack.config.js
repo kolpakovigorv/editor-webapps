@@ -79,6 +79,10 @@ module.exports = (env) => {
                 new HtmlWebpackPlugin({
                     template: "./apps/documenteditor/main/index_internal.webpack.html",
                     filename: "index_internal.html",
+                }),   
+                new HtmlWebpackPlugin({
+                    template: "./apps/documenteditor/main/index_loader.webpack.html",
+                    filename: "index_loader.html",
                 }),
                 new CopyPlugin({
                     patterns: [
@@ -108,6 +112,10 @@ module.exports = (env) => {
                 new HtmlWebpackPlugin({
                     template: "./apps/documenteditor/embed/index.webpack.html",
                 }),
+                new HtmlWebpackPlugin({
+                    template: "./apps/documenteditor/embed/index_loader.webpack.html",
+                    filename: "index_loader.html",
+                }),
                 new CopyPlugin({
                     patterns: [{ from: "./apps/documenteditor/embed/locale/**/*", to: copyPath }],
                 }),
@@ -127,6 +135,10 @@ module.exports = (env) => {
                 new HtmlWebpackPlugin({
                     template: "./apps/spreadsheeteditor/main/index_internal.webpack.html",
                     filename: "index_internal.html",
+                }),
+                new HtmlWebpackPlugin({
+                    template: "./apps/spreadsheeteditor/main/index_loader.webpack.html",
+                    filename: "index_loader.html",
                 }),
                 new CopyPlugin({
                     patterns: [
@@ -154,6 +166,10 @@ module.exports = (env) => {
                 new HtmlWebpackPlugin({
                     template: "./apps/spreadsheeteditor/embed/index.webpack.html",
                 }),
+                new HtmlWebpackPlugin({
+                    template: "./apps/spreadsheeteditor/embed/index_loader.webpack.html",
+                    filename: "index_loader.html",
+                }),
                 new CopyPlugin({
                     patterns: [{ from: "./apps/spreadsheeteditor/embed/locale/**/*", to: copyPath }],
                 }),
@@ -173,6 +189,10 @@ module.exports = (env) => {
                 new HtmlWebpackPlugin({
                     template: "./apps/presentationeditor/main/index_internal.webpack.html",
                     filename: "index_internal.html",
+                }),
+                new HtmlWebpackPlugin({
+                    template: "./apps/presentationeditor/main/index_loader.webpack.html",
+                    filename: "index_loader.html",
                 }),
                 new CopyPlugin({
                     patterns: [
@@ -198,6 +218,10 @@ module.exports = (env) => {
             plugins: [
                 new HtmlWebpackPlugin({
                     template: "./apps/presentationeditor/embed/index.webpack.html",
+                }),
+                new HtmlWebpackPlugin({
+                    template: "./apps/presentationeditor/embed/index_loader.webpack.html",
+                    filename: "index_loader.html",
                 }),
                 new CopyPlugin({
                     patterns: [{ from: "./apps/presentationeditor/embed/locale/**/*", to: copyPath }],
