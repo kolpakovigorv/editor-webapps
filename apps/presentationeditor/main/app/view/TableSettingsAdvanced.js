@@ -483,7 +483,7 @@ define([    'text!presentationeditor/main/app/template/TableSettingsAdvanced.tem
         },
 
         getSettings: function() {
-            if (this.isNameChanged) {
+            if (this.isNameChanged && this._changedProps.putName) {
                 this._changedProps.putName(this.inputName.getValue().trim());
             }
 
@@ -522,7 +522,7 @@ define([    'text!presentationeditor/main/app/template/TableSettingsAdvanced.tem
                 this._allTable = !props.get_CellSelect();
 
                 // general
-                this.inputName.setValue(props.getName() ?? "");
+                this.inputName.setValue(props.getName?.() ?? "");
 
                 // placement
                 this.spnWidth.setMaxValue(this.sizeMax.width);
