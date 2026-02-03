@@ -2539,11 +2539,18 @@ define([
             if ($('.asc-window.enable-key-events:visible').length>0) return;
 
             var toolbar = this.toolbar;
-            if (toolbar.mode.isEditDiagram || toolbar.mode.isEditMailMerge) {
-                var is_cell_edited = (state == Asc.c_oAscCellEditorState.editStart);
-                toolbar.lockToolbar(Common.enumLock.editCell, state == Asc.c_oAscCellEditorState.editStart, {array: [toolbar.btnDecDecimal,toolbar.btnIncDecimal,toolbar.cmbNumberFormat, toolbar.btnEditChartData, toolbar.btnEditChartType]});
-            } else if (state == Asc.c_oAscCellEditorState.editStart || state == Asc.c_oAscCellEditorState.editEnd) {
-                toolbar.lockToolbar(Common.enumLock.editCell, state == Asc.c_oAscCellEditorState.editStart, {
+            const isEditCellStart = (state === Asc.c_oAscCellEditorState.editStart);
+            const isEditCellEnd = (state === Asc.c_oAscCellEditorState.editEnd);
+            const compactViewItems = [toolbar.btnDecDecimal,toolbar.btnIncDecimal,toolbar.cmbNumberFormat, toolbar.btnEditChartData, toolbar.btnEditChartType];
+            if (toolbar.mode.isEditDiagram) {
+                if (isEditCellStart || isEditCellEnd) {
+                    // блокируем при начале редактирования ячейки, разблокируем при окончании
+                    toolbar.lockToolbar(Common.enumLock.editCell, isEditCellStart, {array: compactViewItems});
+                }
+            } else if (toolbar.mode.isEditMailMerge) {
+                toolbar.lockToolbar(Common.enumLock.editCell, isEditCellStart, {array: compactViewItems});
+            } else if (isEditCellStart || isEditCellEnd) {
+                toolbar.lockToolbar(Common.enumLock.editCell, isEditCellStart, {
                         array: [
                             toolbar.btnClearStyle.menu.items[1],
                             toolbar.btnClearStyle.menu.items[2],
@@ -2557,11 +2564,10 @@ define([
                 });
 
                 var hkComments = Common.Utils.isMac ? 'command+alt+a' : 'alt+h';
-                var is_cell_edited = (state == Asc.c_oAscCellEditorState.editStart);
-                (is_cell_edited) ? Common.util.Shortcuts.suspendEvents('command+l, ctrl+l, command+shift+l, ctrl+shift+l, command+k, ctrl+k, command+1, ctrl+1, ' + hkComments) :
+                (isEditCellStart) ? Common.util.Shortcuts.suspendEvents('command+l, ctrl+l, command+shift+l, ctrl+shift+l, command+k, ctrl+k, command+1, ctrl+1, ' + hkComments) :
                                    Common.util.Shortcuts.resumeEvents('command+l, ctrl+l, command+shift+l, ctrl+shift+l, command+k, ctrl+k, command+1, ctrl+1, ' + hkComments);
 
-                if (is_cell_edited) {
+                if (isEditCellStart) {
                     toolbar.listStyles.suspendEvents();
                     toolbar.listStyles.menuPicker.selectRecord(null);
                     toolbar.listStyles.resumeEvents();
@@ -2569,7 +2575,7 @@ define([
                 }
 
                 if ( this.appConfig.isDesktopApp && (this.appConfig.isSignatureSupport || this.appConfig.isPasswordSupport) ) {
-                    this.getApplication().getController('Common.Controllers.Protection').SetDisabled(is_cell_edited, false);
+                    this.getApplication().getController('Common.Controllers.Protection').SetDisabled(isEditCellStart, false);
                 }
             } else {
                 if (state == Asc.c_oAscCellEditorState.editText) var is_text = true, is_formula = false; else
