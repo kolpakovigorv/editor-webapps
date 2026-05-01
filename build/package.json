@@ -8,6 +8,7 @@
     "build:prod": "grunt --force --desktop=true"
   },
   "dependencies": {
+    "@babel/plugin-transform-runtime": "7.25.4",
     "core-js": "3.38.1",
     "grunt": "1.5.3",
     "grunt-contrib-clean": "2.0.1",
@@ -26,8 +27,9 @@
     "grunt-terser": "2.0.0",
     "grunt-text-replace": "0.4.0",
     "iconv-lite": "0.6.3",
-    "less-plugin-clean-css": "1.5.1",
+    "less-plugin-clean-css": "1.6.0",
     "lodash": "4.17.21",
+    "requirejs": "2.3.8",
     "terser": "5.15.1",
     "vinyl-fs": "3.0.3"
   },

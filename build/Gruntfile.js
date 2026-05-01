@@ -395,6 +395,29 @@ module.exports = function(grunt) {
         if (grunt.option('r7-source-sdk')) {
             requireJsOptions.name = requireJsOptions.name.replace('app.js', 'app_dev.js');
         }
+        // Strip syntax esprima 4 can't parse (optional chaining, class fields, ES modules).
+        // Full preset-env transformation is left to the babel:dist step on the final bundle.
+        // Use plugin-transform-modules-amd so ES-module files get wrapped in define() factories
+        // (keeping "use strict" inside the factory) rather than being emitted as global-scope CJS.
+        requireJsOptions.onBuildRead = function(moduleName, path, contents) {
+            try {
+                return require('@babel/core').transformSync(contents, {
+                    filename: path,
+                    plugins: [
+                        require('@babel/plugin-transform-optional-chaining'),
+                        require('@babel/plugin-transform-nullish-coalescing-operator'),
+                        require('@babel/plugin-transform-class-properties'),
+                        require('@babel/plugin-transform-class-static-block'),
+                        [require('@babel/plugin-transform-object-rest-spread'), { loose: true, useBuiltIns: true }],
+                        require('@babel/plugin-transform-modules-amd'),
+                    ],
+                    assumptions: { setPublicClassFields: true },
+                    sourceType: 'unambiguous',
+                }).code;
+            } catch (e) {
+                return contents;
+            }
+        };
         // R7 ]
 
         grunt.initConfig({

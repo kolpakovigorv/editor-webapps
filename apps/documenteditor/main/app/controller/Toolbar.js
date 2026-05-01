@@ -295,6 +295,7 @@ define([
             toolbar.btnStrikeout.on('click',                            _.bind(this.onStrikeout, this));
             toolbar.btnSuperscript.on('click',                          _.bind(this.onSuperscript, this));
             toolbar.btnSubscript.on('click',                            _.bind(this.onSubscript, this));
+            toolbar.btnTextDir.menu.on('item:click',                    _.bind(this.onTextDirClick, this));
             toolbar.btnAlignLeft.on('click',                            _.bind(this.onHorizontalAlign, this, 1));
             toolbar.btnAlignCenter.on('click',                          _.bind(this.onHorizontalAlign, this, 2));
             toolbar.btnAlignRight.on('click',                           _.bind(this.onHorizontalAlign, this, 0));
@@ -414,6 +415,7 @@ define([
                 this.api.asc_registerCallback('asc_onCanUndo', _.bind(this.onApiCanRevert, this, 'undo'));
                 this.api.asc_registerCallback('asc_onCanRedo', _.bind(this.onApiCanRevert, this, 'redo'));
                 this.api.asc_registerCallback('asc_onPrAlign', _.bind(this.onApiParagraphAlign, this));
+                this.api.asc_registerCallback('asc_onTextDirection', _.bind(this.onApiTextDirection, this));
                 this.api.asc_registerCallback('asc_onTextColor', _.bind(this.onApiTextColor, this));
                 this.api.asc_registerCallback('asc_onParaSpacingLine', _.bind(this.onApiLineSpacing, this));
                 this.api.asc_registerCallback('asc_onFocusObject', _.bind(this.onApiFocusObject, this));
@@ -1221,6 +1223,26 @@ define([
 
             Common.NotificationCenter.trigger('edit:complete', this.toolbar);
             Common.component.Analytics.trackEvent('ToolBar', 'Indent');
+        },
+
+        onTextDirClick: function(menu, item) {
+            if (this.api)
+                this.api.asc_setRtlTextDirection(!!item.value);
+            Common.NotificationCenter.trigger('edit:complete', this.toolbar);
+        },
+
+        onApiTextDirection: function(isRtl) {
+            var toolbar = this.toolbar;
+            if (!toolbar || !toolbar.btnTextDir) return;
+            var oldRtl = toolbar.btnTextDir.options.dirRtl,
+                newRtl = !!isRtl;
+            if (oldRtl !== newRtl) {
+                toolbar.btnTextDir.changeIcon({
+                    next: newRtl ? 'btn-rtl' : 'btn-ltr',
+                    curr: oldRtl ? 'btn-rtl' : 'btn-ltr'
+                });
+                toolbar.btnTextDir.options.dirRtl = newRtl;
+            }
         },
 
         onHorizontalAlign: function(type, btn, e) {

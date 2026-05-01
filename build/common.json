@@ -1,7 +1,7 @@
 {
     "name": "common",
     "version": "4.3.0",
-    "build": 307,
+    "build": 318,
     "homepage": "http://www.r7-office.ru",
     "private": true,
     "sdk": {

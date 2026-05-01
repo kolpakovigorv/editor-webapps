@@ -469,6 +469,25 @@ define([
                     });
                     this.paragraphControls.push(this.btnChangeCase);
 
+                    this.btnTextDir = new Common.UI.Button({
+                        id: 'id-toolbar-btn-direction',
+                        cls: 'btn-toolbar',
+                        iconCls: 'toolbar__icon btn-ltr',
+                        icls: 'btn-ltr',
+                        action: 'text-direction',
+                        dirRtl: false,
+                        lock: [_set.paragraphLock, _set.headerLock, _set.richEditLock, _set.plainEditLock, _set.previewReviewMode, _set.viewFormMode, _set.lostConnect, _set.disableOnStart, _set.docLockView, _set.docLockForms, _set.docLockComments, _set.fixedForm],
+                        menu: new Common.UI.Menu({
+                            items: [
+                                {caption: me.textDirLtr, value: false, iconCls: 'menu__icon btn-ltr'},
+                                {caption: me.textDirRtl, value: true,  iconCls: 'menu__icon btn-rtl'}
+                            ]
+                        }),
+                        dataHint: '1',
+                        dataHintDirection: 'bottom'
+                    });
+                    this.paragraphControls.push(this.btnTextDir);
+
                     this.btnAlignLeft = new Common.UI.Button({
                         id: 'id-toolbar-btn-align-left',
                         cls: 'btn-toolbar',
@@ -1848,6 +1867,7 @@ define([
                 _injectComponent('#slot-btn-highlight', this.btnHighlightColor);
                 _injectComponent('#slot-btn-fontcolor', this.btnFontColor);
                 _injectComponent('#slot-btn-changecase', this.btnChangeCase);
+                _injectComponent('#slot-btn-direction', this.btnTextDir);
                 _injectComponent('#slot-btn-align-left', this.btnAlignLeft);
                 _injectComponent('#slot-btn-align-center', this.btnAlignCenter);
                 _injectComponent('#slot-btn-align-right', this.btnAlignRight);
@@ -2181,6 +2201,7 @@ define([
                 this.btnFontColor.updateHint(this.tipFontColor);
                 this.btnParagraphColor.updateHint(this.tipPrColor);
                 this.btnChangeCase.updateHint(this.tipChangeCase);
+                this.btnTextDir.updateHint(this.tipTextDir);
                 this.btnAlignLeft.updateHint(this.tipAlignLeft + Common.Utils.String.platformKey('Ctrl+L'));
                 this.btnAlignCenter.updateHint(this.tipAlignCenter + Common.Utils.String.platformKey('Ctrl+E'));
                 this.btnAlignRight.updateHint(this.tipAlignRight + Common.Utils.String.platformKey('Ctrl+R'));
@@ -3106,6 +3127,9 @@ define([
             tipMarkers: 'Bullets',
             tipNumbers: 'Numbering',
             tipMultilevels: 'Outline',
+            tipTextDir: 'Text Direction',
+            textDirLtr: 'Left-to-Right',
+            textDirRtl: 'Right-to-Left',
             tipAlignLeft: 'Align Left',
             tipAlignRight: 'Align Right',
             tipAlignCenter: 'Align Center',
