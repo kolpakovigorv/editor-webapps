@@ -512,6 +512,25 @@ define([
                     me.paragraphControls.push(me.btnChangeCase);
                     me.mnuChangeCase = me.btnChangeCase.menu;
 
+                    me.btnTextDir = new Common.UI.Button({
+                        id: 'id-toolbar-btn-direction',
+                        cls: 'btn-toolbar',
+                        iconCls: 'toolbar__icon btn-ltr',
+                        icls: 'btn-ltr',
+                        action: 'text-direction',
+                        dirRtl: false,
+                        lock: [_set.slideDeleted, _set.paragraphLock, _set.lostConnect, _set.noSlides, _set.noTextSelected, _set.shapeLock],
+                        menu: new Common.UI.Menu({
+                            items: [
+                                {caption: me.textDirLtr, value: false, iconCls: 'menu__icon btn-ltr'},
+                                {caption: me.textDirRtl, value: true,  iconCls: 'menu__icon btn-rtl'}
+                            ]
+                        }),
+                        dataHint: '1',
+                        dataHintDirection: 'bottom'
+                    });
+                    me.paragraphControls.push(me.btnTextDir);
+
                     me.btnClearStyle = new Common.UI.Button({
                         id: 'id-toolbar-btn-clearstyle',
                         cls: 'btn-toolbar',
@@ -1212,7 +1231,7 @@ define([
 
                     this.lockControls = [this.btnChangeSlide, this.btnSave,
                         this.btnCopy, this.btnPaste, this.btnCut, this.btnSelectAll,this.btnUndo, this.btnRedo, this.cmbFontName, this.cmbFontSize, this.btnIncFontSize, this.btnDecFontSize,
-                        this.btnBold, this.btnItalic, this.btnUnderline, this.btnStrikeout, this.btnSuperscript, this.btnChangeCase, this.btnHighlightColor,
+                        this.btnBold, this.btnItalic, this.btnUnderline, this.btnStrikeout, this.btnSuperscript, this.btnChangeCase, this.btnTextDir, this.btnHighlightColor,
                         this.btnSubscript, this.btnFontColor, this.btnClearStyle, this.btnCopyStyle, this.btnMarkers,
                         this.btnNumbers, this.btnDecLeftOffset, this.btnIncLeftOffset, this.btnLineSpace, this.btnHorizontalAlign, this.btnColumns,
                         this.btnVerticalAlign, this.btnShapeArrange, this.btnShapeAlign, this.btnInsertTable, this.btnInsertChart, this.btnInsertSmartArt,
@@ -1382,6 +1401,7 @@ define([
                 _injectComponent('#slot-btn-fontcolor', this.btnFontColor);
                 _injectComponent('#slot-btn-highlight', this.btnHighlightColor);
                 _injectComponent('#slot-btn-changecase', this.btnChangeCase);
+                _injectComponent('#slot-btn-direction', this.btnTextDir);
                 _injectComponent('#slot-btn-clearstyle', this.btnClearStyle);
                 _injectComponent('#slot-btn-copystyle', this.btnCopyStyle);
                 _injectComponent('#slot-btn-markers', this.btnMarkers);
@@ -1578,6 +1598,7 @@ define([
                 this.btnFontColor.updateHint(this.tipFontColor);
                 this.btnHighlightColor.updateHint(this.tipHighlightColor);
                 this.btnChangeCase.updateHint(this.tipChangeCase);
+                this.btnTextDir.updateHint(this.tipChangeTextDirection);
                 this.btnClearStyle.updateHint(this.tipClearStyle);
                 this.btnCopyStyle.updateHint(this.tipCopyStyle + Common.Utils.String.platformKey('Alt+Ctrl+C'));
                 this.btnMarkers.updateHint(this.tipMarkers);
@@ -2346,6 +2367,9 @@ define([
             textColumnsThree: 'Three Columns',
             textColumnsCustom: 'Custom Columns',
             tipChangeCase: 'Change case',
+            tipChangeTextDirection: 'Text direction',
+            textDirLtr: 'Left-to-Right',
+            textDirRtl: 'Right-to-Left',
             mniSentenceCase: 'Sentence case.',
             mniLowerCase: 'lowercase',
             mniUpperCase: 'UPPERCASE',
