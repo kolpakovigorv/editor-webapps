@@ -1830,11 +1830,15 @@ define([
                     dataHintOffset: 'small'
                 });
 
-                me.chSheetRtl = new Common.UI.CheckBox({
-                    labelText: this.textSheetRtl,
-                    lock: [_set.selRange, _set.selRangeEdit, _set.lostConnect, _set.coAuth, _set.coAuthText, _set["Objects"]],
+                me.btnSheetRtl = new Common.UI.Button({
+                    id: 'tlbtn-sheet-rtl',
+                    cls: 'btn-toolbar x-huge icon-top',
+                    iconCls: 'toolbar__icon btn-rtl',
+                    caption: me.capBtnSheetRtl,
+                    enableToggle: true,
+                    lock: [_set.docPropsLock, _set.lostConnect, _set.coAuth, _set.editCell, _set.selRangeEdit],
                     dataHint: '1',
-                    dataHintDirection: 'left',
+                    dataHintDirection: 'bottom',
                     dataHintOffset: 'small'
                 });
 
@@ -1906,7 +1910,7 @@ define([
                     me.btnCopy, me.btnPaste, me.btnCut, me.btnSelectAll, me.listStyles, me.btnPrint,
                     /*me.btnSave,*/ me.btnClearStyle, me.btnCopyStyle,
                     me.btnPageMargins, me.btnPageSize, me.btnPageOrient, me.btnPrintArea, me.btnPrintTitles, me.btnImgAlign, me.btnImgBackward, me.btnImgForward, me.btnImgGroup, me.btnScale,
-                    me.chPrintGridlines, me.chPrintHeadings, me.chSheetRtl,
+                    me.chPrintGridlines, me.chPrintHeadings, me.btnSheetRtl,
                 ];
                 if (!config.isEditOle) {
                     me.lockControls.push(this.btnInsertOle);
@@ -2167,7 +2171,7 @@ define([
             _injectComponent('#slot-btn-printtitles',   this.btnPrintTitles);
             _injectComponent('#slot-chk-print-gridlines', this.chPrintGridlines);
             _injectComponent('#slot-chk-print-headings',  this.chPrintHeadings);
-            _injectComponent('#slot-chk-sheet-rtl',       this.chSheetRtl);
+            _injectComponent('#slot-btn-sheet-rtl',       this.btnSheetRtl);
             _injectComponent('#slot-img-align',         this.btnImgAlign);
             _injectComponent('#slot-img-group',         this.btnImgGroup);
             _injectComponent('#slot-img-movefrwd',      this.btnImgForward);
@@ -3353,7 +3357,8 @@ define([
         txtScheme22: 'New Office',
         textPrintGridlines: 'Print gridlines',
         textPrintHeadings: 'Print headings',
-        textSheetRtl: 'Right-to-Left sheet',
+        capBtnSheetRtl: 'RTL Sheet',
+        tipSheetRtl: 'Right-to-Left sheet',
         textShowVA: 'Show Visible Area',
         textHideVA: 'Hide Visible Area',
         textEditVA: 'Edit Visible Area',

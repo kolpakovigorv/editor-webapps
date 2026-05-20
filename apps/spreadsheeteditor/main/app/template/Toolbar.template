@@ -179,6 +179,7 @@
                     <span class="btn-slot text x-huge slot-editheader"></span>
                     <span class="btn-slot text" id="slot-btn-scale"></span>
                     <span class="btn-slot text x-huge" id="slot-btn-printtitles"></span>
+                    <span class="btn-slot text x-huge" id="slot-btn-sheet-rtl"></span>
                 </div>
                 <div class="separator long"></div>
                 <div class="group small">
@@ -187,9 +188,6 @@
                     </div>
                     <div class="elset">
                         <span class="btn-slot text" id="slot-chk-print-headings"></span>
-                    </div>
-                    <div class="elset">
-                        <span class="btn-slot text" id="slot-chk-sheet-rtl"></span>
                     </div>
                 </div>
                 <div class="separator long"></div>
