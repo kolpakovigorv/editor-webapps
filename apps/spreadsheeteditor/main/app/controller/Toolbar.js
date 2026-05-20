@@ -461,6 +461,7 @@ define([
                 toolbar.btnPrintTitles.on('click',                          _.bind(this.onPrintTitlesClick, this));
                 toolbar.chPrintGridlines.on('change',                        _.bind(this.onPrintGridlinesChange, this));
                 toolbar.chPrintHeadings.on('change',                         _.bind(this.onPrintHeadingsChange, this));
+                toolbar.chSheetRtl.on('change',                              _.bind(this.onSheetRtlChange, this));
                 if (toolbar.btnCondFormat.rendered) {
                     toolbar.btnCondFormat.menu.on('show:before',            _.bind(this.onShowBeforeCondFormat, this, this.toolbar, 'toolbar'));
                 }
@@ -2615,6 +2616,10 @@ define([
             this.onChangeScaleSettings(opt.asc_getFitToWidth(),opt.asc_getFitToHeight(),opt.asc_getScale());
             this.onApiGridLines(props.asc_getGridLines());
             this.onApiHeadings(props.asc_getHeadings());
+            // RTL sheet toggle (screen-view setting, mirrors WS2 api).
+            if (this.toolbar.chSheetRtl && this.api.asc_getRightToLeft) {
+                this.toolbar.chSheetRtl.setValue(!!this.api.asc_getRightToLeft(), true);
+            }
 
             this.api.asc_isLayoutLocked(currentSheet) ? this.onApiLockDocumentProps(currentSheet) : this.onApiUnLockDocumentProps(currentSheet);
             this.toolbar.lockToolbar(Common.enumLock.printAreaLock, this.api.asc_isPrintAreaLocked(currentSheet), {array: [this.toolbar.btnPrintArea]});
@@ -4592,6 +4597,13 @@ define([
 
         onPrintHeadingsChange: function (field, value) {
             this.api.asc_SetPrintHeadings(value === 'checked');
+            Common.NotificationCenter.trigger('edit:complete', this.toolbar);
+        },
+
+        onSheetRtlChange: function (field, value) {
+            if (this.api && this.api.asc_setRightToLeft) {
+                this.api.asc_setRightToLeft(value === 'checked');
+            }
             Common.NotificationCenter.trigger('edit:complete', this.toolbar);
         },
 
