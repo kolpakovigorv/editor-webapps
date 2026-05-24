@@ -1129,9 +1129,14 @@ define([
                 if (this.getPopover().isVisible()) {
                     var anchor = this.api.asc_getAnchorPosition();
                     if (anchor) {
-                        this.getPopover().setLeftTop(anchor.asc_getX() + anchor.asc_getWidth(),
+                        // WS3d: on an RTL sheet anchor.X is the cell's mirrored (visual-left)
+                        // edge, so pass posX=left, leftX=right to match the view tooltip's
+                        // side (left of the cell, arrow on the right). LTR unchanged.
+                        var _rtlSheet = this.api.asc_getRightToLeft && this.api.asc_getRightToLeft();
+                        this.getPopover().setLeftTop(
+                            _rtlSheet ? anchor.asc_getX() : anchor.asc_getX() + anchor.asc_getWidth(),
                             anchor.asc_getY(),
-                            this.hintmode ? anchor.asc_getX() : undefined);
+                            _rtlSheet ? anchor.asc_getX() + anchor.asc_getWidth() : (this.hintmode ? anchor.asc_getX() : undefined));
                     }
                 }
             }
@@ -1475,9 +1480,12 @@ define([
 
                     anchor = this.api.asc_getAnchorPosition();
                     if (anchor) {
-                        dialog.setLeftTop(anchor.asc_getX() + anchor.asc_getWidth(),
+                        // WS3d: RTL sheet — see onDocumentPlaceChanged.
+                        var _rtlSheetD = this.api.asc_getRightToLeft && this.api.asc_getRightToLeft();
+                        dialog.setLeftTop(
+                            _rtlSheetD ? anchor.asc_getX() : anchor.asc_getX() + anchor.asc_getWidth(),
                             anchor.asc_getY(),
-                            this.hintmode ? anchor.asc_getX() : undefined);
+                            _rtlSheetD ? anchor.asc_getX() + anchor.asc_getWidth() : (this.hintmode ? anchor.asc_getX() : undefined));
 
                         Common.NotificationCenter.trigger('comments:showdummy');
                         dialog.showComments(true, false, true, dialog.getDummyText());
@@ -1583,9 +1591,12 @@ define([
                         if (this.getPopover().isVisible()) {
                             this.getPopover().hide();
                         }
-                        this.getPopover().setLeftTop(anchor.asc_getX() + anchor.asc_getWidth(),
+                        // WS3d: RTL sheet — see onDocumentPlaceChanged.
+                        var _rtlSheetP = this.api.asc_getRightToLeft && this.api.asc_getRightToLeft();
+                        this.getPopover().setLeftTop(
+                            _rtlSheetP ? anchor.asc_getX() : anchor.asc_getX() + anchor.asc_getWidth(),
                             anchor.asc_getY(),
-                            this.hintmode ? anchor.asc_getX() : undefined);
+                            _rtlSheetP ? anchor.asc_getX() + anchor.asc_getWidth() : (this.hintmode ? anchor.asc_getX() : undefined));
 
                         this.getPopover().showComments(true, false, true);
                     }

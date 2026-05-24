@@ -105,7 +105,7 @@ define([
             this.canRequestSendNotify = options.canRequestSendNotify;
             this.mentionShare = options.mentionShare;
             this.api = options.api;
-            this._state = {commentsVisible: false, reviewVisible: false};
+            this._state = {commentsVisible: false, reviewVisible: false, arrowCls: 'left'};
 
             _options.tpl = _.template(this.template)(_options);
 
@@ -778,6 +778,17 @@ define([
                     // LEFT CORNER
 
                     if (!_.isUndefined(posX)) {
+                        // WS3d: RTL spreadsheet comment — the SDK sends posX (the cell's
+                        // visual-left anchor) < leftX (visual-right). Detect that, swap the
+                        // anchors and place the tooltip to the LEFT of the cell with the
+                        // arrow on the right (ported from OnlyOffice). LTR sheets and
+                        // RTL-app documents are unchanged.
+                        var isOnSheet = !_.isUndefined(leftX),
+                            isRtl = isOnSheet ? posX < leftX : Common.UI.isRTL(),
+                            isDocEditor = !!window.DE;
+                        if (isOnSheet && isRtl) {
+                            var _swapPos = posX; posX = leftX; leftX = _swapPos;
+                        }
 
                         sdkPanelRight = $('#id_vertical_scroll');
                         if (sdkPanelRight.length) {
@@ -801,23 +812,28 @@ define([
                             this.sdkBounds.width -= sdkPanelThumbsWidth;
                         }
 
-                        if (!Common.UI.isRTL()) {
+                        if (!isRtl) {
                             leftPos = Math.min(sdkBoundsLeft + posX + this.arrow.width, sdkBoundsLeft + this.sdkBounds.width - this.$window.outerWidth() - 25);
                             leftPos = Math.max(sdkBoundsLeft + sdkPanelLeftWidth + this.arrow.width, leftPos);
-                        } else {
+                        } else if (isDocEditor) {
                             leftPos = Math.max(sdkBoundsLeft + sdkPanelLeftWidth + 25, sdkBoundsLeft + this.sdkBounds.width - this.$window.outerWidth() - posX + 7);
+                            leftPos = Math.min(sdkBoundsLeft + this.sdkBounds.width - this.$window.outerWidth() - 25, leftPos);
+                        } else {
+                            leftPos = Math.max(sdkBoundsLeft + sdkPanelLeftWidth, sdkBoundsLeft + posX - this.$window.outerWidth() - this.arrow.width - 25);
                             leftPos = Math.min(sdkBoundsLeft + this.sdkBounds.width - this.$window.outerWidth() - 25, leftPos);
                         }
 
-                        arrowView.removeClass('right top bottom').addClass('left');
+                        this._state.arrowCls = isOnSheet && Common.UI.isRTL() ? 'right' : 'left';
+                        arrowView.removeClass('right top bottom').addClass(this._state.arrowCls);
                         arrowView.css({left: ''});
 
-                        if (!_.isUndefined(leftX)) {
+                        if (isOnSheet) {
                             windowWidth = this.$window.outerWidth();
                             if (windowWidth) {
-                                if ((posX + windowWidth > this.sdkBounds.width - this.arrow.width + 5) && (this.leftX > windowWidth) || (Common.UI.isRTL() && sdkBoundsLeft + this.leftX > windowWidth + this.arrow.width)) {
-                                    leftPos = sdkBoundsLeft + this.leftX - windowWidth - this.arrow.width;
-                                    arrowView.removeClass('left').addClass('right');
+                                if ((posX + windowWidth > this.sdkBounds.width - this.arrow.width + 5) && (leftX > windowWidth) || (isRtl && sdkBoundsLeft + leftX > windowWidth + this.arrow.width)) {
+                                    leftPos = sdkBoundsLeft + leftX - windowWidth - this.arrow.width;
+                                    this._state.arrowCls = Common.UI.isRTL() ? 'left' : 'right';
+                                    arrowView.removeClass('left right').addClass(this._state.arrowCls);
                                 } else {
                                     leftPos = sdkBoundsLeft + posX + this.arrow.width;
                                 }
@@ -964,8 +980,8 @@ define([
                                 arrowPosY = Math.min(arrowPosY, sdkBoundsHeight - (sdkPanelHeight + this.arrow.margin + this.arrow.height));
 
                                 arrowView.css({top: arrowPosY + 'px', left: ''});
-                                arrowView.removeClass('top bottom right');
-                                arrowView.addClass('left');
+                                arrowView.removeClass('top bottom left right');
+                                arrowView.addClass(this._state.arrowCls);
                                 this.scroller.scrollTop(scrollPos);
                             } else {
 
@@ -984,8 +1000,8 @@ define([
                                 arrowPosY = Math.min(arrowPosY, outerHeight - this.arrow.margin - this.arrow.height);
 
                                 arrowView.css({top: arrowPosY + 'px', left: ''});
-                                arrowView.removeClass('top bottom right');
-                                arrowView.addClass('left');
+                                arrowView.removeClass('top bottom left right');
+                                arrowView.addClass(this._state.arrowCls);
                             }
                         }
                     }
